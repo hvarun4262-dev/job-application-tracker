@@ -1,17 +1,12 @@
 
-function StatCard({ title, value, description, icon, color }) {
+function StatCard({ title, value, description }) {
   return (
-    <div className="stat-card">
-      <div className="stat-card-header">
-        <span className={`stat-icon ${color}`}>
-          {icon}
-        </span>
-        <span className="stat-description">{description}</span>
-      </div>
+    <div className="stat-item">
+      <p className="stat-label">{title}</p>
 
       <div className="stat-value">{value}</div>
 
-      <h3 className="stat-title">{title}</h3>
+      <p className="stat-description">{description}</p>
     </div>
   );
 }

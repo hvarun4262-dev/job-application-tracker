@@ -1,15 +1,19 @@
 
 function RecentApplications({ applications, onViewAll }) {
   return (
-    <section className="panel recent-panel">
-      <div className="panel-header">
+    <section className="applications-section">
+      <div className="section-heading">
         <div>
-          <h2>Recent Applications</h2>
-          <p>Your latest job application activity</p>
+          <span className="section-index">01 / ACTIVITY</span>
+          <h2>Recent applications</h2>
+          <p>Latest updates from your job search.</p>
         </div>
 
-        <button className="view-all-button" onClick={onViewAll}>
-          View all <span>→</span>
+        <button
+          className="text-button"
+          onClick={onViewAll}
+        >
+          All applications <span>→</span>
         </button>
       </div>
 
@@ -17,8 +21,7 @@ function RecentApplications({ applications, onViewAll }) {
         <table className="applications-table">
           <thead>
             <tr>
-              <th>COMPANY</th>
-              <th>ROLE</th>
+              <th>COMPANY / ROLE</th>
               <th>DATE APPLIED</th>
               <th>STATUS</th>
             </tr>
@@ -28,30 +31,26 @@ function RecentApplications({ applications, onViewAll }) {
             {applications.map((application) => (
               <tr key={application.id}>
                 <td>
-                  <div className="company-cell">
-                    <div
-                      className={`company-avatar ${application.tone}`}
-                    >
-                      {application.initials}
-                    </div>
+                  <div className="application-company">
+                    <span className="company-name">
+                      {application.company}
+                    </span>
 
-                    <span>{application.company}</span>
+                    <span className="company-role">
+                      {application.role}
+                    </span>
                   </div>
                 </td>
 
-                <td className="role-cell">{application.role}</td>
-
-                <td className="date-cell">
+                <td className="application-date">
                   {application.dateApplied}
                 </td>
 
                 <td>
                   <span
-                    className={`status-badge ${application.status
-                      .toLowerCase()
-                      .replace(" ", "-")}`}
+                    className={`application-status status-${application.status.toLowerCase()}`}
                   >
-                    <span className="status-dot"></span>
+                    <span className="status-marker"></span>
                     {application.status}
                   </span>
                 </td>
@@ -59,6 +58,11 @@ function RecentApplications({ applications, onViewAll }) {
             ))}
           </tbody>
         </table>
+      </div>
+
+      <div className="table-footer">
+        <span>SHOWING {applications.length} RECORDS</span>
+        <span>DEMO APPLICATION DATA</span>
       </div>
     </section>
   );
