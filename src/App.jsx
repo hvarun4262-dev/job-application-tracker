@@ -10,11 +10,11 @@ import { initialApplications } from "./data/initialApplications";
 import "./App.css";
 
 const pipelineStages = [
-  { label: "Applied", color: "stage-applied" },
-  { label: "Assessment", color: "stage-assessment" },
-  { label: "Interview", color: "stage-interview" },
-  { label: "Offer", color: "stage-offer" },
-  { label: "Rejected", color: "stage-rejected" },
+  "Applied",
+  "Assessment",
+  "Interview",
+  "Offer",
+  "Rejected",
 ];
 
 function App() {
@@ -38,39 +38,31 @@ function App() {
 
   const stats = [
     {
-      title: "Total Applications",
+      title: "TOTAL APPLICATIONS",
       value: totalApplications,
-      description: "All tracked applications",
-      icon: "▤",
-      color: "blue",
+      description: "Across all companies",
     },
     {
-      title: "In Progress",
+      title: "IN PROGRESS",
       value: inProgress,
-      description: "Waiting for next steps",
-      icon: "◷",
-      color: "orange",
+      description: "Awaiting next steps",
     },
     {
-      title: "Interviews",
+      title: "INTERVIEWS",
       value: interviews,
       description: "Interview stage",
-      icon: "↗",
-      color: "purple",
     },
     {
-      title: "Offers Received",
+      title: "OFFERS",
       value: offers,
-      description: "Successful applications",
-      icon: "✦",
-      color: "green",
+      description: "Offers received",
     },
   ];
 
   const today = new Intl.DateTimeFormat("en-IN", {
     weekday: "long",
-    day: "numeric",
-    month: "long",
+    day: "2-digit",
+    month: "short",
     year: "numeric",
   }).format(new Date());
 
@@ -86,66 +78,71 @@ function App() {
           <div className="dashboard-container">
             <header className="page-header">
               <div>
-                <p className="page-eyebrow">YOUR JOB SEARCH</p>
-                <h1>Overview</h1>
+                <div className="page-eyebrow">
+                  JOB SEARCH / OVERVIEW
+                </div>
+
+                <h1>Overview<span>.</span></h1>
+
                 <p className="page-subtitle">
-                  Here's an overview of your job search progress.
+                  Your applications, interviews and next steps.
                 </p>
               </div>
 
-              <div className="date-card">
-                <span className="date-icon">▦</span>
-                <div>
-                  <span className="date-label">TODAY</span>
-                  <p>{today}</p>
-                </div>
+              <div className="header-date">
+                <span>LOCAL DATE</span>
+                <strong>{today}</strong>
               </div>
             </header>
 
-            <section className="stats-grid">
-              {stats.map((stat) => (
-                <StatCard
-                  key={stat.title}
-                  title={stat.title}
-                  value={stat.value}
-                  description={stat.description}
-                  icon={stat.icon}
-                  color={stat.color}
-                />
-              ))}
+            <section className="stats-section">
+              <div className="stats-heading">
+                <span>AT A GLANCE</span>
+                <span>01 — 04</span>
+              </div>
+
+              <div className="stats-grid">
+                {stats.map((stat) => (
+                  <StatCard
+                    key={stat.title}
+                    title={stat.title}
+                    value={stat.value}
+                    description={stat.description}
+                  />
+                ))}
+              </div>
             </section>
 
-            <section className="dashboard-grid">
+            <div className="dashboard-grid">
               <RecentApplications
                 applications={applications}
                 onViewAll={() => setActivePage("Applications")}
               />
 
-              <section className="panel pipeline-panel">
-                <div className="panel-header">
+              <section className="pipeline-section">
+                <div className="section-heading">
                   <div>
-                    <h2>Application Pipeline</h2>
-                    <p>Track your application stages</p>
+                    <span className="section-index">
+                      02 / BREAKDOWN
+                    </span>
+
+                    <h2>Application pipeline</h2>
+
+                    <p>
+                      Where each application stands.
+                    </p>
                   </div>
                 </div>
 
-                <div className="pipeline-total">
-                  <div>
-                    <span className="pipeline-number">
-                      {totalApplications}
-                    </span>
-                    <span className="pipeline-caption">
-                      Total applications
-                    </span>
-                  </div>
-
-                  <span className="pipeline-symbol">↗</span>
+                <div className="pipeline-summary">
+                  <strong>{totalApplications}</strong>
+                  <span>applications tracked</span>
                 </div>
 
                 <div className="pipeline-list">
-                  {pipelineStages.map((stage) => {
+                  {pipelineStages.map((stage, index) => {
                     const count = applications.filter(
-                      (app) => app.status === stage.label
+                      (app) => app.status === stage
                     ).length;
 
                     const percentage = totalApplications
@@ -153,20 +150,30 @@ function App() {
                       : 0;
 
                     return (
-                      <div className="pipeline-item" key={stage.label}>
-                        <div className="pipeline-item-header">
-                          <div className="pipeline-stage-name">
-                            <span className={`pipeline-dot ${stage.color}`}></span>
-                            <span>{stage.label}</span>
-                          </div>
+                      <div
+                        className="pipeline-item"
+                        key={stage}
+                      >
+                        <div className="pipeline-info">
+                          <span className="pipeline-number">
+                            0{index + 1}
+                          </span>
 
-                          <span className="pipeline-count">{count}</span>
+                          <span className="pipeline-name">
+                            {stage}
+                          </span>
+
+                          <span className="pipeline-count">
+                            {count}
+                          </span>
                         </div>
 
                         <div className="progress-track">
                           <div
-                            className={`progress-fill ${stage.color}`}
-                            style={{ width: `${percentage}%` }}
+                            className="progress-fill"
+                            style={{
+                              width: `${percentage}%`,
+                            }}
                           ></div>
                         </div>
                       </div>
@@ -174,35 +181,36 @@ function App() {
                   })}
                 </div>
 
-                <div className="pipeline-footer">
-                  Pipeline distribution based on your tracked applications.
-                </div>
+                <p className="pipeline-note">
+                  Distribution is calculated from your
+                  current application records.
+                </p>
               </section>
-            </section>
+            </div>
 
             <footer className="dashboard-footer">
-              <span>CareerTrack</span>
-              <span>Stay organized. Keep moving forward.</span>
+              <span>CAREERTRACK © 2026</span>
+              <span>BUILT TO KEEP YOUR JOB SEARCH ORGANIZED.</span>
             </footer>
           </div>
         ) : (
           <section className="placeholder-page">
-            <div className="placeholder-icon">✦</div>
+            <span className="section-index">
+              CAREERTRACK / WORKSPACE
+            </span>
 
-            <p className="page-eyebrow">CAREERTRACK WORKSPACE</p>
-
-            <h1>{activePage}</h1>
+            <h1>{activePage}<span>.</span></h1>
 
             <p>
-              This section is part of your CareerTrack dashboard.
-              We'll build it in an upcoming development stage.
+              This section is planned for the next
+              development stage.
             </p>
 
             <button
-              className="back-button"
+              className="text-button back-button"
               onClick={() => setActivePage("Overview")}
             >
-              ← Back to Overview
+              ← Return to overview
             </button>
           </section>
         )}
