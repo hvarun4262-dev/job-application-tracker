@@ -20,6 +20,7 @@ function RecentApplications({
   onDelete,
   title = "Recent applications",
   description = "Latest updates from your job search.",
+  emptyMessage = "No applications found. Add your first application.",
 }) {
   return (
     <section className="applications-section">
@@ -57,7 +58,7 @@ function RecentApplications({
             {applications.length === 0 ? (
               <tr>
                 <td colSpan="4" className="empty-table">
-                  No applications found. Add your first application.
+                  {emptyMessage}
                 </td>
               </tr>
             ) : (
