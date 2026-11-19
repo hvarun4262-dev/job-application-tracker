@@ -1044,3 +1044,138 @@
     width: 100%;
   }
 }
+
+
+/* =================================
+   SEARCH / FILTER / SORT
+================================= */
+
+.filters-section {
+  margin-bottom: 35px;
+  border-top: 1px solid var(--text);
+  border-bottom: 1px solid var(--border);
+}
+
+.filters-toolbar {
+  display: grid;
+  grid-template-columns: minmax(190px, 1.5fr) minmax(140px, 0.85fr) minmax(140px, 0.85fr) auto;
+  align-items: end;
+  gap: 16px;
+  padding: 19px 0;
+}
+
+.filter-control {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.filter-control label {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.5px;
+}
+
+.filter-control input,
+.filter-control select {
+  width: 100%;
+  height: 40px;
+  min-width: 0;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 11px;
+}
+
+.filter-control input::placeholder {
+  color: #aaa89f;
+}
+
+.filter-control input:focus,
+.filter-control select:focus {
+  border-color: var(--accent);
+}
+
+.filter-control select {
+  cursor: pointer;
+  background-color: var(--background);
+}
+
+.clear-filters-button {
+  height: 40px;
+  padding: 0 10px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.clear-filters-button:hover {
+  color: var(--accent);
+}
+
+.filter-results {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.4px;
+}
+
+.filter-results strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.filter-active-label {
+  color: var(--accent);
+}
+
+/* =================================
+   FILTER RESPONSIVENESS
+================================= */
+
+@media (max-width: 1050px) {
+  .filters-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .clear-filters-button {
+    justify-self: start;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 650px) {
+  .filters-toolbar {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .filter-control input,
+  .filter-control select {
+    height: 43px;
+  }
+
+  .clear-filters-button {
+    height: auto;
+    padding: 7px 0;
+  }
+
+  .filter-results {
+    font-size: 8px;
+  }
+}

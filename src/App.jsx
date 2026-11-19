@@ -5,6 +5,7 @@ import Sidebar from "./components/Sidebar";
 import StatCard from "./components/StatCard";
 import RecentApplications from "./components/RecentApplications";
 import ApplicationForm from "./components/ApplicationForm";
+import ApplicationFilters from "./components/ApplicationFilters";
 
 import { initialApplications } from "./data/initialApplications";
 
@@ -21,33 +22,35 @@ const pipelineStages = [
 function App() {
   const [activePage, setActivePage] = useState("Overview");
 
-  // Store application records in React state.
+  // Application records
   const [applications, setApplications] = useState(
     () => initialApplications
   );
 
-  // Control whether the form is visible.
+  // Application form states
   const [isFormOpen, setIsFormOpen] = useState(false);
-
-  // Store the application currently being edited.
   const [editingApplication, setEditingApplication] = useState(null);
 
-  // Open an empty form for adding an application.
+  // Search, filter and sorting states
+  const [searchQuery, setSearchQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [sortBy, setSortBy] = useState("newest");
+
+  // Open form for adding
   function openAddForm() {
     setEditingApplication(null);
     setIsFormOpen(true);
   }
 
-  // Open the form with existing application details.
+  // Open form for editing
   function openEditForm(application) {
     setEditingApplication(application);
     setIsFormOpen(true);
   }
 
-  // Save a new application or update an existing one.
+  // Create or update an application
   function handleSaveApplication(formData) {
     if (editingApplication) {
-      // UPDATE operation
       setApplications((currentApplications) =>
         currentApplications.map((application) =>
           application.id === editingApplication.id
@@ -56,7 +59,6 @@ function App() {
         )
       );
     } else {
-      // CREATE operation
       const newApplication = {
         id: Date.now(),
         ...formData,
@@ -72,7 +74,7 @@ function App() {
     setEditingApplication(null);
   }
 
-  // Delete an application after user confirmation.
+  // Delete an application
   function handleDeleteApplication(id) {
     const application = applications.find(
       (item) => item.id === id
@@ -86,13 +88,55 @@ function App() {
 
     if (!confirmed) return;
 
-    // DELETE operation
     setApplications((currentApplications) =>
-      currentApplications.filter(
-        (item) => item.id !== id
-      )
+      currentApplications.filter((item) => item.id !== id)
     );
   }
+
+  // Clear search and filters
+  function clearFilters() {
+    setSearchQuery("");
+    setStatusFilter("all");
+    setSortBy("newest");
+  }
+
+  // SEARCH AND FILTER LOGIC
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  const filteredApplications = applications.filter((application) => {
+    const matchesSearch =
+      `${application.company} ${application.role}`
+        .toLowerCase()
+        .includes(normalizedQuery);
+
+    const matchesStatus =
+      statusFilter === "all" ||
+      application.status === statusFilter;
+
+    return matchesSearch && matchesStatus;
+  });
+
+  // SORTING LOGIC
+
+  const sortedApplications = [...filteredApplications].sort(
+    (a, b) => {
+      switch (sortBy) {
+        case "oldest":
+          return a.dateApplied.localeCompare(b.dateApplied);
+
+        case "company-asc":
+          return a.company.localeCompare(b.company);
+
+        case "company-desc":
+          return b.company.localeCompare(a.company);
+
+        case "newest":
+        default:
+          return b.dateApplied.localeCompare(a.dateApplied);
+      }
+    }
+  );
 
   // DASHBOARD STATISTICS
 
@@ -148,10 +192,11 @@ function App() {
       />
 
       <main className="main-content">
+
+        {/* OVERVIEW PAGE */}
+
         {activePage === "Overview" ? (
           <div className="dashboard-container">
-
-            {/* OVERVIEW HEADER */}
 
             <header className="page-header">
               <div>
@@ -181,8 +226,6 @@ function App() {
               </div>
             </header>
 
-            {/* STATISTICS */}
-
             <section className="stats-section">
               <div className="stats-heading">
                 <span>AT A GLANCE</span>
@@ -200,8 +243,6 @@ function App() {
                 ))}
               </div>
             </section>
-
-            {/* RECENT APPLICATIONS AND PIPELINE */}
 
             <div className="dashboard-grid">
 
@@ -288,9 +329,11 @@ function App() {
           </div>
 
         ) : activePage === "Applications" ? (
-          /* ALL APPLICATIONS PAGE */
+
+          /* APPLICATIONS PAGE */
 
           <div className="dashboard-container applications-page">
+
             <header className="page-header">
               <div>
                 <div className="page-eyebrow">
@@ -300,7 +343,7 @@ function App() {
                 <h1>Applications<span>.</span></h1>
 
                 <p className="page-subtitle">
-                  Manage and update your job applications.
+                  Search, organize and manage your applications.
                 </p>
               </div>
 
@@ -319,22 +362,46 @@ function App() {
               </div>
             </header>
 
+            {/* SEARCH, FILTER AND SORT */}
+
+            <ApplicationFilters
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              statusFilter={statusFilter}
+              onStatusChange={setStatusFilter}
+              sortBy={sortBy}
+              onSortChange={setSortBy}
+              resultCount={sortedApplications.length}
+              totalCount={applications.length}
+              onClear={clearFilters}
+            />
+
+            {/* FILTERED APPLICATIONS TABLE */}
+
             <RecentApplications
-              applications={applications}
+              applications={sortedApplications}
               onEdit={openEditForm}
               onDelete={handleDeleteApplication}
               title="All applications"
               description="Your complete job application history."
+              emptyMessage={
+                applications.length === 0
+                  ? "No applications yet. Add your first application."
+                  : "No applications match your search or filters."
+              }
             />
 
             <footer className="dashboard-footer">
               <span>CAREERTRACK © 2026</span>
-              <span>{totalApplications} RECORDS TRACKED.</span>
+              <span>
+                {sortedApplications.length} OF {totalApplications} RECORDS SHOWN.
+              </span>
             </footer>
           </div>
 
         ) : (
-          /* REMAINING PLACEHOLDER PAGES */
+
+          /* PLACEHOLDER PAGES */
 
           <section className="placeholder-page">
             <span className="section-index">
@@ -369,6 +436,7 @@ function App() {
             onSave={handleSaveApplication}
           />
         )}
+
       </main>
     </div>
   );
