@@ -6,6 +6,7 @@ import StatCard from "./components/StatCard";
 import RecentApplications from "./components/RecentApplications";
 import ApplicationForm from "./components/ApplicationForm";
 import ApplicationFilters from "./components/ApplicationFilters";
+import KanbanBoard from "./components/KanbanBoard";
 
 import { initialApplications } from "./data/initialApplications";
 
@@ -22,7 +23,7 @@ const pipelineStages = [
 function App() {
   const [activePage, setActivePage] = useState("Overview");
 
-  // Application records
+  // Main application data
   const [applications, setApplications] = useState(
     () => initialApplications
   );
@@ -90,6 +91,17 @@ function App() {
 
     setApplications((currentApplications) =>
       currentApplications.filter((item) => item.id !== id)
+    );
+  }
+
+  // NEW: Update application status from Kanban board
+  function handleStatusChange(id, newStatus) {
+    setApplications((currentApplications) =>
+      currentApplications.map((application) =>
+        application.id === id
+          ? { ...application, status: newStatus }
+          : application
+      )
     );
   }
 
@@ -262,9 +274,7 @@ function App() {
 
                     <h2>Application pipeline</h2>
 
-                    <p>
-                      Where each application stands.
-                    </p>
+                    <p>Where each application stands.</p>
                   </div>
                 </div>
 
@@ -316,16 +326,17 @@ function App() {
                 </div>
 
                 <p className="pipeline-note">
-                  Distribution is calculated from your
-                  current application records.
+                  Distribution is calculated from your current application records.
                 </p>
               </section>
+
             </div>
 
             <footer className="dashboard-footer">
               <span>CAREERTRACK © 2026</span>
               <span>BUILT TO KEEP YOUR JOB SEARCH ORGANIZED.</span>
             </footer>
+
           </div>
 
         ) : activePage === "Applications" ? (
@@ -362,8 +373,6 @@ function App() {
               </div>
             </header>
 
-            {/* SEARCH, FILTER AND SORT */}
-
             <ApplicationFilters
               searchQuery={searchQuery}
               onSearchChange={setSearchQuery}
@@ -375,8 +384,6 @@ function App() {
               totalCount={applications.length}
               onClear={clearFilters}
             />
-
-            {/* FILTERED APPLICATIONS TABLE */}
 
             <RecentApplications
               applications={sortedApplications}
@@ -397,11 +404,60 @@ function App() {
                 {sortedApplications.length} OF {totalApplications} RECORDS SHOWN.
               </span>
             </footer>
+
+          </div>
+
+        ) : activePage === "Kanban Board" ? (
+
+          /* KANBAN BOARD PAGE */
+
+          <div className="dashboard-container kanban-page">
+
+            <header className="page-header">
+              <div>
+                <div className="page-eyebrow">
+                  JOB SEARCH / WORKFLOW
+                </div>
+
+                <h1>Kanban Board<span>.</span></h1>
+
+                <p className="page-subtitle">
+                  Track every application from submission to final decision.
+                </p>
+              </div>
+
+              <div className="header-actions">
+                <div className="header-date">
+                  <span>TOTAL RECORDS</span>
+                  <strong>{totalApplications} applications</strong>
+                </div>
+
+                <button
+                  className="primary-button"
+                  onClick={openAddForm}
+                >
+                  + Add application
+                </button>
+              </div>
+            </header>
+
+            <KanbanBoard
+              applications={applications}
+              onStatusChange={handleStatusChange}
+              onEdit={openEditForm}
+              onDelete={handleDeleteApplication}
+            />
+
+            <footer className="dashboard-footer">
+              <span>CAREERTRACK © 2026</span>
+              <span>FIVE STAGES / ONE APPLICATION PIPELINE.</span>
+            </footer>
+
           </div>
 
         ) : (
 
-          /* PLACEHOLDER PAGES */
+          /* REMAINING PLACEHOLDER PAGES */
 
           <section className="placeholder-page">
             <span className="section-index">
@@ -411,8 +467,7 @@ function App() {
             <h1>{activePage}<span>.</span></h1>
 
             <p>
-              This section is planned for the next
-              development stage.
+              This section is planned for the next development stage.
             </p>
 
             <button
