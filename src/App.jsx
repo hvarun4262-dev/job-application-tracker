@@ -9,6 +9,7 @@ import ApplicationFilters from "./components/ApplicationFilters";
 import KanbanBoard from "./components/KanbanBoard";
 
 import { initialApplications } from "./data/initialApplications";
+import useLocalStorage from "./hooks/useLocalStorage";
 
 import "./App.css";
 
@@ -23,9 +24,10 @@ const pipelineStages = [
 function App() {
   const [activePage, setActivePage] = useState("Overview");
 
-  // Main application data
-  const [applications, setApplications] = useState(
-    () => initialApplications
+  // APPLICATION DATA WITH LOCALSTORAGE
+  const [applications, setApplications] = useLocalStorage(
+    "careertrack_applications_v1",
+    initialApplications
   );
 
   // Application form states
@@ -37,19 +39,19 @@ function App() {
   const [statusFilter, setStatusFilter] = useState("all");
   const [sortBy, setSortBy] = useState("newest");
 
-  // Open form for adding
+  // OPEN ADD FORM
   function openAddForm() {
     setEditingApplication(null);
     setIsFormOpen(true);
   }
 
-  // Open form for editing
+  // OPEN EDIT FORM
   function openEditForm(application) {
     setEditingApplication(application);
     setIsFormOpen(true);
   }
 
-  // Create or update an application
+  // CREATE OR UPDATE APPLICATION
   function handleSaveApplication(formData) {
     if (editingApplication) {
       setApplications((currentApplications) =>
@@ -75,7 +77,7 @@ function App() {
     setEditingApplication(null);
   }
 
-  // Delete an application
+  // DELETE APPLICATION
   function handleDeleteApplication(id) {
     const application = applications.find(
       (item) => item.id === id
@@ -90,11 +92,13 @@ function App() {
     if (!confirmed) return;
 
     setApplications((currentApplications) =>
-      currentApplications.filter((item) => item.id !== id)
+      currentApplications.filter(
+        (item) => item.id !== id
+      )
     );
   }
 
-  // NEW: Update application status from Kanban board
+  // UPDATE APPLICATION STATUS FROM KANBAN
   function handleStatusChange(id, newStatus) {
     setApplications((currentApplications) =>
       currentApplications.map((application) =>
@@ -105,15 +109,14 @@ function App() {
     );
   }
 
-  // Clear search and filters
+  // CLEAR SEARCH AND FILTERS
   function clearFilters() {
     setSearchQuery("");
     setStatusFilter("all");
     setSortBy("newest");
   }
 
-  // SEARCH AND FILTER LOGIC
-
+  // SEARCH LOGIC
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredApplications = applications.filter((application) => {
@@ -130,7 +133,6 @@ function App() {
   });
 
   // SORTING LOGIC
-
   const sortedApplications = [...filteredApplications].sort(
     (a, b) => {
       switch (sortBy) {
@@ -151,7 +153,6 @@ function App() {
   );
 
   // DASHBOARD STATISTICS
-
   const totalApplications = applications.length;
 
   const inProgress = applications.filter((app) =>
