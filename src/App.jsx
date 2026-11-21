@@ -7,6 +7,7 @@ import RecentApplications from "./components/RecentApplications";
 import ApplicationForm from "./components/ApplicationForm";
 import ApplicationFilters from "./components/ApplicationFilters";
 import KanbanBoard from "./components/KanbanBoard";
+import AnalyticsDashboard from "./components/AnalyticsDashboard";
 
 import { initialApplications } from "./data/initialApplications";
 import useLocalStorage from "./hooks/useLocalStorage";
@@ -24,17 +25,17 @@ const pipelineStages = [
 function App() {
   const [activePage, setActivePage] = useState("Overview");
 
-  // APPLICATION DATA WITH LOCALSTORAGE
+  // Persist application data using our custom hook.
   const [applications, setApplications] = useLocalStorage(
     "careertrack_applications_v1",
     initialApplications
   );
 
-  // Application form states
+  // Application form states.
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingApplication, setEditingApplication] = useState(null);
 
-  // Search, filter and sorting states
+  // Search, filter and sorting states.
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [sortBy, setSortBy] = useState("newest");
@@ -92,13 +93,11 @@ function App() {
     if (!confirmed) return;
 
     setApplications((currentApplications) =>
-      currentApplications.filter(
-        (item) => item.id !== id
-      )
+      currentApplications.filter((item) => item.id !== id)
     );
   }
 
-  // UPDATE APPLICATION STATUS FROM KANBAN
+  // UPDATE STATUS FROM KANBAN
   function handleStatusChange(id, newStatus) {
     setApplications((currentApplications) =>
       currentApplications.map((application) =>
@@ -109,14 +108,14 @@ function App() {
     );
   }
 
-  // CLEAR SEARCH AND FILTERS
+  // CLEAR FILTERS
   function clearFilters() {
     setSearchQuery("");
     setStatusFilter("all");
     setSortBy("newest");
   }
 
-  // SEARCH LOGIC
+  // SEARCH AND FILTER
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredApplications = applications.filter((application) => {
@@ -132,7 +131,7 @@ function App() {
     return matchesSearch && matchesStatus;
   });
 
-  // SORTING LOGIC
+  // SORT APPLICATIONS
   const sortedApplications = [...filteredApplications].sort(
     (a, b) => {
       switch (sortBy) {
@@ -199,6 +198,7 @@ function App() {
 
   return (
     <div className="app-shell">
+
       <Sidebar
         activePage={activePage}
         onNavigate={setActivePage}
@@ -452,6 +452,51 @@ function App() {
             <footer className="dashboard-footer">
               <span>CAREERTRACK © 2026</span>
               <span>FIVE STAGES / ONE APPLICATION PIPELINE.</span>
+            </footer>
+
+          </div>
+
+        ) : activePage === "Analytics" ? (
+
+          /* ANALYTICS PAGE */
+
+          <div className="dashboard-container analytics-page">
+
+            <header className="page-header">
+              <div>
+                <div className="page-eyebrow">
+                  JOB SEARCH / PERFORMANCE
+                </div>
+
+                <h1>Analytics<span>.</span></h1>
+
+                <p className="page-subtitle">
+                  Understand your application activity and progress.
+                </p>
+              </div>
+
+              <div className="header-actions">
+                <div className="header-date">
+                  <span>TOTAL RECORDS</span>
+                  <strong>{totalApplications} applications</strong>
+                </div>
+
+                <button
+                  className="primary-button"
+                  onClick={() => setActivePage("Applications")}
+                >
+                  View applications →
+                </button>
+              </div>
+            </header>
+
+            <AnalyticsDashboard
+              applications={applications}
+            />
+
+            <footer className="dashboard-footer">
+              <span>CAREERTRACK © 2026</span>
+              <span>ANALYTICS / BASED ON CURRENT RECORDS.</span>
             </footer>
 
           </div>
