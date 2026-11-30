@@ -8,54 +8,45 @@ import ApplicationForm from "./components/ApplicationForm";
 import ApplicationFilters from "./components/ApplicationFilters";
 import KanbanBoard from "./components/KanbanBoard";
 import AnalyticsDashboard from "./components/AnalyticsDashboard";
-import DataBackup from "./components/DataBackup";
 import Companies from "./components/Companies";
+import DataBackup from "./components/DataBackup";
 
 import { initialApplications } from "./data/initialApplications";
 import useLocalStorage from "./hooks/useLocalStorage";
 
 import "./App.css";
 
-const pipelineStages = [
-  "Applied",
-  "Assessment",
-  "Interview",
-  "Offer",
-  "Rejected",
-];
-
 function App() {
   const [activePage, setActivePage] = useState("Overview");
 
-  // Persistent application records.
   const [applications, setApplications] = useLocalStorage(
     "careertrack_applications_v1",
     initialApplications
   );
 
-  // Application form states.
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingApplication, setEditingApplication] = useState(null);
 
-  // Search, filter and sorting states.
   const [searchQuery, setSearchQuery] = useState("");
-  const [statusFilter, setStatusFilter] = useState("all");
+  const [statusFilter, setStatusFilter] = useState("All");
   const [sortBy, setSortBy] = useState("newest");
 
-  // OPEN ADD FORM
-  function openAddForm() {
+  const openAddForm = () => {
     setEditingApplication(null);
     setIsFormOpen(true);
-  }
+  };
 
-  // OPEN EDIT FORM
-  function openEditForm(application) {
+  const openEditForm = (application) => {
     setEditingApplication(application);
     setIsFormOpen(true);
-  }
+  };
 
-  // CREATE OR UPDATE APPLICATION
-  function handleSaveApplication(formData) {
+  const closeForm = () => {
+    setIsFormOpen(false);
+    setEditingApplication(null);
+  };
+
+  const handleSaveApplication = (formData) => {
     if (editingApplication) {
       setApplications((currentApplications) =>
         currentApplications.map((application) =>
@@ -76,31 +67,22 @@ function App() {
       ]);
     }
 
-    setIsFormOpen(false);
-    setEditingApplication(null);
-  }
+    closeForm();
+  };
 
-  // DELETE APPLICATION
-  function handleDeleteApplication(id) {
-    const application = applications.find(
-      (item) => item.id === id
-    );
-
-    if (!application) return;
-
+  const handleDeleteApplication = (id) => {
     const confirmed = window.confirm(
-      `Are you sure you want to delete the application for ${application.company}?`
+      "Are you sure you want to delete this application?"
     );
 
     if (!confirmed) return;
 
     setApplications((currentApplications) =>
-      currentApplications.filter((item) => item.id !== id)
+      currentApplications.filter((application) => application.id !== id)
     );
-  }
+  };
 
-  // UPDATE APPLICATION STATUS FROM KANBAN
-  function handleStatusChange(id, newStatus) {
+  const handleStatusChange = (id, newStatus) => {
     setApplications((currentApplications) =>
       currentApplications.map((application) =>
         application.id === id
@@ -108,294 +90,153 @@ function App() {
           : application
       )
     );
-  }
+  };
 
-  // CLEAR SEARCH AND FILTERS
-  function clearFilters() {
+  const clearFilters = () => {
     setSearchQuery("");
-    setStatusFilter("all");
+    setStatusFilter("All");
     setSortBy("newest");
-  }
+  };
 
-  // NEW: IMPORT APPLICATION BACKUP
-  function handleImportApplications(importedApplications) {
+  const handleImportApplications = (importedApplications) => {
     const confirmed = window.confirm(
-      `Import ${importedApplications.length} applications and replace your current ${applications.length} records? This action cannot be undone.`
+      "Importing this backup will replace all your current applications. Continue?"
     );
 
-    if (!confirmed) {
-      return false;
-    }
+    if (!confirmed) return false;
 
     setApplications(importedApplications);
-
-    // Reset search and filters after importing.
     clearFilters();
-
-    // Close any open edit form.
-    setIsFormOpen(false);
-    setEditingApplication(null);
+    closeForm();
 
     return true;
-  }
-
-  // SEARCH AND FILTER
-  const normalizedQuery = searchQuery.trim().toLowerCase();
+  };
 
   const filteredApplications = applications.filter((application) => {
+    const query = searchQuery.toLowerCase().trim();
+
     const matchesSearch =
-      `${application.company} ${application.role}`
-        .toLowerCase()
-        .includes(normalizedQuery);
+      application.company.toLowerCase().includes(query) ||
+      application.role.toLowerCase().includes(query);
 
     const matchesStatus =
-      statusFilter === "all" ||
-      application.status === statusFilter;
+      statusFilter === "All" || application.status === statusFilter;
 
     return matchesSearch && matchesStatus;
   });
 
-  // SORT APPLICATIONS
-  const sortedApplications = [...filteredApplications].sort(
-    (a, b) => {
-      switch (sortBy) {
-        case "oldest":
-          return a.dateApplied.localeCompare(b.dateApplied);
-
-        case "company-asc":
-          return a.company.localeCompare(b.company);
-
-        case "company-desc":
-          return b.company.localeCompare(a.company);
-
-        case "newest":
-        default:
-          return b.dateApplied.localeCompare(a.dateApplied);
-      }
+  const sortedApplications = [...filteredApplications].sort((a, b) => {
+    if (sortBy === "newest") {
+      return b.dateApplied.localeCompare(a.dateApplied);
     }
-  );
 
-  // DASHBOARD STATISTICS
+    if (sortBy === "oldest") {
+      return a.dateApplied.localeCompare(b.dateApplied);
+    }
+
+    if (sortBy === "company-asc") {
+      return a.company.localeCompare(b.company);
+    }
+
+    if (sortBy === "company-desc") {
+      return b.company.localeCompare(a.company);
+    }
+
+    return 0;
+  });
+
   const totalApplications = applications.length;
 
-  const inProgress = applications.filter((app) =>
-    ["Applied", "Assessment"].includes(app.status)
+  const inProgressApplications = applications.filter(
+    (application) =>
+      application.status === "Applied" ||
+      application.status === "Assessment"
   ).length;
 
-  const interviews = applications.filter(
-    (app) => app.status === "Interview"
+  const interviewApplications = applications.filter(
+    (application) => application.status === "Interview"
   ).length;
 
-  const offers = applications.filter(
-    (app) => app.status === "Offer"
+  const offerApplications = applications.filter(
+    (application) => application.status === "Offer"
   ).length;
 
-  const stats = [
-    {
-      title: "TOTAL APPLICATIONS",
-      value: totalApplications,
-      description: "Across all companies",
-    },
-    {
-      title: "IN PROGRESS",
-      value: inProgress,
-      description: "Awaiting next steps",
-    },
-    {
-      title: "INTERVIEWS",
-      value: interviews,
-      description: "Interview stage",
-    },
-    {
-      title: "OFFERS",
-      value: offers,
-      description: "Offers received",
-    },
-  ];
-
-  const today = new Intl.DateTimeFormat("en-IN", {
-    weekday: "long",
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  }).format(new Date());
-
-  return (
-    <div className="app-shell">
-
-      <Sidebar
-        activePage={activePage}
-        onNavigate={setActivePage}
-      />
-
-      <main className="main-content">
-
-        {/* OVERVIEW PAGE */}
-
-        {activePage === "Overview" ? (
-          <div className="dashboard-container">
-
-            <header className="page-header">
+  const renderPage = () => {
+    switch (activePage) {
+      case "Overview":
+        return (
+          <div className="overview-page">
+            <div className="page-heading">
               <div>
-                <div className="page-eyebrow">
-                  JOB SEARCH / OVERVIEW
-                </div>
-
-                <h1>Overview<span>.</span></h1>
-
-                <p className="page-subtitle">
-                  Your applications, interviews and next steps.
+                <p className="eyebrow">YOUR JOB SEARCH</p>
+                <h1>Overview</h1>
+                <p className="page-description">
+                  Track your applications and keep your job search organized.
                 </p>
               </div>
 
-              <div className="header-actions">
-                <div className="header-date">
-                  <span>LOCAL DATE</span>
-                  <strong>{today}</strong>
-                </div>
-
-                <button
-                  className="primary-button"
-                  onClick={openAddForm}
-                >
-                  + Add application
-                </button>
-              </div>
-            </header>
-
-            <section className="stats-section">
-              <div className="stats-heading">
-                <span>AT A GLANCE</span>
-                <span>01 — 04</span>
-              </div>
-
-              <div className="stats-grid">
-                {stats.map((stat) => (
-                  <StatCard
-                    key={stat.title}
-                    title={stat.title}
-                    value={stat.value}
-                    description={stat.description}
-                  />
-                ))}
-              </div>
-            </section>
-
-            <div className="dashboard-grid">
-
-              <RecentApplications
-                applications={applications.slice(0, 5)}
-                onViewAll={() => setActivePage("Applications")}
-                onEdit={openEditForm}
-                onDelete={handleDeleteApplication}
-              />
-
-              <section className="pipeline-section">
-                <div className="section-heading">
-                  <div>
-                    <span className="section-index">
-                      02 / BREAKDOWN
-                    </span>
-
-                    <h2>Application pipeline</h2>
-
-                    <p>Where each application stands.</p>
-                  </div>
-                </div>
-
-                <div className="pipeline-summary">
-                  <strong>{totalApplications}</strong>
-                  <span>applications tracked</span>
-                </div>
-
-                <div className="pipeline-list">
-                  {pipelineStages.map((stage, index) => {
-                    const count = applications.filter(
-                      (app) => app.status === stage
-                    ).length;
-
-                    const percentage = totalApplications
-                      ? (count / totalApplications) * 100
-                      : 0;
-
-                    return (
-                      <div className="pipeline-item" key={stage}>
-                        <div className="pipeline-info">
-                          <span className="pipeline-number">
-                            0{index + 1}
-                          </span>
-
-                          <span className="pipeline-name">
-                            {stage}
-                          </span>
-
-                          <span className="pipeline-count">
-                            {count}
-                          </span>
-                        </div>
-
-                        <div className="progress-track">
-                          <div
-                            className="progress-fill"
-                            style={{
-                              width: `${percentage}%`,
-                            }}
-                          ></div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                <p className="pipeline-note">
-                  Distribution is calculated from your current application records.
-                </p>
-              </section>
-
+              <button className="primary-button" onClick={openAddForm}>
+                + Add Application
+              </button>
             </div>
 
-            <footer className="dashboard-footer">
-              <span>CAREERTRACK © 2026</span>
-              <span>BUILT TO KEEP YOUR JOB SEARCH ORGANIZED.</span>
-            </footer>
+            <div className="stats-grid">
+              <StatCard
+                title="Total Applications"
+                value={totalApplications}
+                description="All applications tracked"
+              />
 
+              <StatCard
+                title="In Progress"
+                value={inProgressApplications}
+                description="Applied and assessment"
+              />
+
+              <StatCard
+                title="Interviews"
+                value={interviewApplications}
+                description="Applications at interview stage"
+              />
+
+              <StatCard
+                title="Offers"
+                value={offerApplications}
+                description="Offers received"
+              />
+            </div>
+
+            <RecentApplications
+              applications={[...applications]
+                .sort((a, b) =>
+                  b.dateApplied.localeCompare(a.dateApplied)
+                )
+                .slice(0, 5)}
+              title="Recent Applications"
+              description="Your latest job application activity."
+              onViewAll={() => setActivePage("Applications")}
+              onEdit={openEditForm}
+              onDelete={handleDeleteApplication}
+            />
           </div>
+        );
 
-        ) : activePage === "Applications" ? (
-
-          /* APPLICATIONS PAGE */
-
-          <div className="dashboard-container applications-page">
-
-            <header className="page-header">
+      case "Applications":
+        return (
+          <div className="applications-page">
+            <div className="page-heading">
               <div>
-                <div className="page-eyebrow">
-                  JOB SEARCH / RECORDS
-                </div>
-
-                <h1>Applications<span>.</span></h1>
-
-                <p className="page-subtitle">
-                  Search, organize and manage your applications.
+                <p className="eyebrow">APPLICATION MANAGEMENT</p>
+                <h1>Applications</h1>
+                <p className="page-description">
+                  Manage, search, filter and update your job applications.
                 </p>
               </div>
 
-              <div className="header-actions">
-                <div className="header-date">
-                  <span>TOTAL RECORDS</span>
-                  <strong>{totalApplications} applications</strong>
-                </div>
-
-                <button
-                  className="primary-button"
-                  onClick={openAddForm}
-                >
-                  + Add application
-                </button>
-              </div>
-            </header>
-
-            {/* DATA BACKUP */}
+              <button className="primary-button" onClick={openAddForm}>
+                + Add Application
+              </button>
+            </div>
 
             <DataBackup
               applications={applications}
@@ -416,59 +257,32 @@ function App() {
 
             <RecentApplications
               applications={sortedApplications}
+              title="All Applications"
+              description="Your complete job application list."
+              emptyMessage="No applications match your search."
               onEdit={openEditForm}
               onDelete={handleDeleteApplication}
-              title="All applications"
-              description="Your complete job application history."
-              emptyMessage={
-                applications.length === 0
-                  ? "No applications yet. Add your first application."
-                  : "No applications match your search or filters."
-              }
             />
-
-            <footer className="dashboard-footer">
-              <span>CAREERTRACK © 2026</span>
-              <span>
-                {sortedApplications.length} OF {totalApplications} RECORDS SHOWN.
-              </span>
-            </footer>
-
           </div>
+        );
 
-        ) : activePage === "Kanban Board" ? (
-
-          /* KANBAN BOARD */
-
-          <div className="dashboard-container kanban-page">
-
-            <header className="page-header">
+      case "Kanban Board":
+        return (
+          <div className="kanban-page">
+            <div className="page-heading">
               <div>
-                <div className="page-eyebrow">
-                  JOB SEARCH / WORKFLOW
-                </div>
-
-                <h1>Kanban Board<span>.</span></h1>
-
-                <p className="page-subtitle">
-                  Track every application from submission to final decision.
+                <p className="eyebrow">APPLICATION WORKFLOW</p>
+                <h1>Kanban Board</h1>
+                <p className="page-description">
+                  Move applications between stages as your job search
+                  progresses.
                 </p>
               </div>
 
-              <div className="header-actions">
-                <div className="header-date">
-                  <span>TOTAL RECORDS</span>
-                  <strong>{totalApplications} applications</strong>
-                </div>
-
-                <button
-                  className="primary-button"
-                  onClick={openAddForm}
-                >
-                  + Add application
-                </button>
-              </div>
-            </header>
+              <button className="primary-button" onClick={openAddForm}>
+                + Add Application
+              </button>
+            </div>
 
             <KanbanBoard
               applications={applications}
@@ -476,97 +290,62 @@ function App() {
               onEdit={openEditForm}
               onDelete={handleDeleteApplication}
             />
-
-            <footer className="dashboard-footer">
-              <span>CAREERTRACK © 2026</span>
-              <span>FIVE STAGES / ONE APPLICATION PIPELINE.</span>
-            </footer>
-
           </div>
+        );
 
-        ) : activePage === "Analytics" ? (
+      case "Companies":
+        return <Companies applications={applications} />;
 
-          /* ANALYTICS PAGE */
-
-          <div className="dashboard-container analytics-page">
-
-            <header className="page-header">
+      case "Analytics":
+        return (
+          <div className="analytics-page">
+            <div className="page-heading">
               <div>
-                <div className="page-eyebrow">
-                  JOB SEARCH / PERFORMANCE
-                </div>
-
-                <h1>Analytics<span>.</span></h1>
-
-                <p className="page-subtitle">
+                <p className="eyebrow">JOB SEARCH INSIGHTS</p>
+                <h1>Analytics</h1>
+                <p className="page-description">
                   Understand your application activity and progress.
                 </p>
               </div>
+            </div>
 
-              <div className="header-actions">
-                <div className="header-date">
-                  <span>TOTAL RECORDS</span>
-                  <strong>{totalApplications} applications</strong>
-                </div>
-
-                <button
-                  className="primary-button"
-                  onClick={() => setActivePage("Applications")}
-                >
-                  View applications →
-                </button>
-              </div>
-            </header>
-
-            <AnalyticsDashboard
-              applications={applications}
-            />
-
-            <footer className="dashboard-footer">
-              <span>CAREERTRACK © 2026</span>
-              <span>ANALYTICS / BASED ON CURRENT RECORDS.</span>
-            </footer>
-
+            <AnalyticsDashboard applications={applications} />
           </div>
+        );
 
-        ) : (
+      default:
+        return (
+          <div className="page-heading">
+            <div>
+              <p className="eyebrow">CAREERTRACK</p>
+              <h1>Page not found</h1>
+              <p className="page-description">
+                Select a page from the sidebar.
+              </p>
+            </div>
+          </div>
+        );
+    }
+  };
 
-          /* REMAINING PLACEHOLDER PAGES */
+  return (
+    <div className="app-layout">
+      <Sidebar
+        activePage={activePage}
+        onNavigate={setActivePage}
+      />
 
-          <section className="placeholder-page">
-            <span className="section-index">
-              CAREERTRACK / WORKSPACE
-            </span>
-
-            <h1>{activePage}<span>.</span></h1>
-
-            <p>
-              This section is planned for the next development stage.
-            </p>
-
-            <button
-              className="text-button back-button"
-              onClick={() => setActivePage("Overview")}
-            >
-              ← Return to overview
-            </button>
-          </section>
-        )}
-
-        {/* ADD / EDIT APPLICATION MODAL */}
-
-        {isFormOpen && (
-          <ApplicationForm
-            application={editingApplication}
-            onClose={() => {
-              setIsFormOpen(false);
-              setEditingApplication(null);
-            }}
-            onSave={handleSaveApplication}
-          />
-        )}
-
+      <main className="main-content">
+        {renderPage()}
       </main>
+
+      {isFormOpen && (
+        <ApplicationForm
+          application={editingApplication}
+          onSave={handleSaveApplication}
+          onClose={closeForm}
+        />
+      )}
     </div>
   );
 }
