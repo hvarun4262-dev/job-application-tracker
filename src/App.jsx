@@ -9,6 +9,7 @@ import ApplicationFilters from "./components/ApplicationFilters";
 import KanbanBoard from "./components/KanbanBoard";
 import AnalyticsDashboard from "./components/AnalyticsDashboard";
 import DataBackup from "./components/DataBackup";
+import Companies from "./components/Companies";
 
 import { initialApplications } from "./data/initialApplications";
 import useLocalStorage from "./hooks/useLocalStorage";
