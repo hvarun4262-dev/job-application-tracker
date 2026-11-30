@@ -1,40 +1,336 @@
-
 /* =========================================
-   CAREERTRACK - FINAL UI REFINEMENTS
+   CAREERTRACK - VISUAL REFINEMENTS
+   Colour variables are defined in App.css.
 ========================================= */
-
-:root {
-  --accent: #ff4f00;
-  --accent-soft: #fce9df;
-}
-
-/* Keep the existing neutral visual identity */
 
 button,
 input,
-select {
+select,
+textarea {
   font-family: inherit;
 }
 
 button:focus-visible,
 input:focus-visible,
-select:focus-visible {
-  outline: 2px solid var(--accent);
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent-strong);
   outline-offset: 3px;
 }
 
 /* =========================================
-   COMPANIES
+   APP SHELL AND SIDEBAR
+========================================= */
+
+.app-shell,
+.app-layout {
+  background: var(--background);
+}
+
+.main-content {
+  color: var(--text);
+}
+
+.sidebar {
+  background: var(--sidebar);
+  color: #F7F5EF;
+  border-right-color: #657D87;
+}
+
+.brand {
+  color: #F7F5EF;
+}
+
+.brand-mark {
+  background: #C5AC7D;
+}
+
+.workspace-label {
+  color: #D1DADD;
+}
+
+.nav-item {
+  color: #E0E7E7;
+}
+
+.nav-item:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.nav-item.active {
+  color: #FFFFFF;
+  background: rgba(239, 244, 242, 0.15);
+  border-left-color: #D1B783;
+}
+
+.account-details {
+  border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+.account-avatar {
+  background: #D6C49B;
+  color: #34434A;
+}
+
+.account-text p {
+  color: #FFFFFF;
+}
+
+.account-text span,
+.account-menu {
+  color: #D1DADD;
+}
+
+/* =========================================
+   PAGE HEADINGS AND LINKS
+========================================= */
+
+.page-heading h1,
+.page-header h1,
+.section-heading h2,
+.analytics-panel-heading h2,
+.company-directory-heading h2,
+.backup-heading h2 {
+  color: var(--accent-strong);
+}
+
+.page-heading h1 {
+  line-height: 1.12;
+}
+
+.page-description {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.text-button {
+  border-bottom-color: var(--accent-strong);
+}
+
+.text-button,
+.text-button span {
+  color: var(--accent-strong);
+}
+
+.text-button:hover {
+  color: var(--text);
+  border-bottom-color: var(--text);
+}
+
+/* =========================================
+   BUTTONS AND FORM CONTROLS
+========================================= */
+
+.primary-button {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: #FFFFFF;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.primary-button:hover {
+  background: #405F6A;
+  border-color: #405F6A;
+  transform: translateY(-1px);
+}
+
+.secondary-button {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.secondary-button:hover {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.filter-control input:focus,
+.filter-control select:focus,
+.company-search input:focus {
+  border-color: var(--accent-strong);
+}
+
+/* =========================================
+   OVERVIEW STATISTICS
+   Colour is used as a small marker, not a card fill.
+========================================= */
+
+.stat-item {
+  position: relative;
+}
+
+.stat-item::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 3px;
+  margin-bottom: 14px;
+  background: var(--stat-color, var(--accent));
+}
+
+.stat-item:nth-child(1) {
+  --stat-color: #7898A5;
+  --stat-value-color: #527784;
+}
+
+.stat-item:nth-child(2) {
+  --stat-color: #718D76;
+  --stat-value-color: #58745D;
+}
+
+.stat-item:nth-child(3) {
+  --stat-color: #B98277;
+  --stat-value-color: #98685F;
+}
+
+.stat-item:nth-child(4) {
+  --stat-color: #B39869;
+  --stat-value-color: #92794D;
+}
+
+.stat-value {
+  color: var(--stat-value-color, var(--accent-strong));
+}
+
+/* =========================================
+   APPLICATION TABLE AND STATUS LABELS
+========================================= */
+
+.applications-table thead {
+  border-top-color: var(--border);
+}
+
+.applications-table th {
+  color: var(--muted);
+}
+
+.applications-table tbody tr:hover {
+  background: var(--hover);
+}
+
+.company-name {
+  color: var(--text);
+}
+
+.application-date {
+  color: var(--muted);
+}
+
+.application-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status-marker {
+  flex: 0 0 6px;
+  background: currentColor;
+}
+
+.application-status.status-applied {
+  color: #527784;
+  background: #E7EFF0;
+}
+
+.application-status.status-assessment {
+  color: #8D7547;
+  background: #F1EBDD;
+}
+
+.application-status.status-interview {
+  color: #986B59;
+  background: #F3E8E1;
+}
+
+.application-status.status-offer {
+  color: #58765D;
+  background: #E7EEE5;
+}
+
+.application-status.status-rejected {
+  color: #986B68;
+  background: #F1E7E5;
+}
+
+.row-action {
+  color: var(--muted);
+}
+
+.row-action:hover {
+  color: var(--accent-strong);
+  border-bottom-color: var(--accent-strong);
+}
+
+.delete-action:hover {
+  color: var(--danger);
+  border-bottom-color: var(--danger);
+}
+
+/* =========================================
+   SEARCH, FILTERS AND DATA BACKUP
+========================================= */
+
+.filters-section {
+  border-top-color: var(--border);
+}
+
+.filter-control input,
+.filter-control select,
+.company-search input {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.filter-control input::placeholder,
+.company-search input::placeholder {
+  color: var(--subtle);
+}
+
+.filter-active-label {
+  color: var(--accent-strong);
+}
+
+.data-backup {
+  border-top-color: var(--border);
+}
+
+.backup-record-count {
+  color: var(--muted);
+}
+
+.backup-message.success {
+  color: var(--success);
+}
+
+.backup-message.error {
+  color: var(--danger);
+}
+
+/* =========================================
+   COMPANIES DIRECTORY
 ========================================= */
 
 .companies-page {
+  width: 100%;
   max-width: 1500px;
 }
 
 .company-total {
-  border: none;
-  border-left: 2px solid var(--accent);
-  padding: 8px 0 8px 14px;
+  border: 0;
+  border-left: 3px solid var(--accent);
+  padding: 8px 0 8px 13px;
   color: var(--muted);
   font-size: 11px;
 }
@@ -45,9 +341,9 @@ select:focus-visible {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 15px;
-  padding: 18px 0;
-  margin-bottom: 42px;
-  border-top: 1px solid var(--text);
+  padding: 17px 0;
+  margin-bottom: 38px;
+  border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   color: var(--muted);
   font-size: 13px;
@@ -60,7 +356,8 @@ select:focus-visible {
 
 .company-summary-details {
   display: flex;
-  gap: 22px;
+  flex-wrap: wrap;
+  gap: 20px;
 }
 
 .company-directory-heading {
@@ -68,7 +365,7 @@ select:focus-visible {
   justify-content: space-between;
   align-items: flex-end;
   gap: 15px;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .company-directory-heading h2 {
@@ -92,7 +389,7 @@ select:focus-visible {
   flex-direction: column;
   gap: 8px;
   max-width: 430px;
-  margin-bottom: 25px;
+  margin-bottom: 24px;
 }
 
 .company-search label {
@@ -105,18 +402,14 @@ select:focus-visible {
   min-height: 43px;
   padding: 10px 12px;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 3px;
   background: var(--surface);
   color: var(--text);
   font-size: 13px;
 }
 
-.company-search input:focus {
-  border-color: var(--accent);
-}
-
 .company-list {
-  border-top: 1px solid var(--text);
+  border-top: 1px solid var(--border);
 }
 
 .company-row {
@@ -131,18 +424,18 @@ select:focus-visible {
   grid-template-columns: 42px minmax(130px, 1fr) minmax(150px, 1.3fr) minmax(110px, 0.7fr) 25px;
   align-items: center;
   gap: 18px;
-  padding: 20px 8px;
+  padding: 19px 8px;
   border: 0;
   background: transparent;
   color: var(--text);
   text-align: left;
   cursor: pointer;
-  transition: background 0.15s ease;
+  transition: background-color 0.15s ease;
 }
 
 .company-row-trigger:hover,
 .company-row.expanded .company-row-trigger {
-  background: rgba(0, 0, 0, 0.025);
+  background: var(--hover);
 }
 
 .company-number {
@@ -157,6 +450,7 @@ select:focus-visible {
 }
 
 .company-identity strong {
+  color: var(--text);
   font-family: var(--serif);
   font-size: 17px;
   font-weight: 600;
@@ -188,6 +482,7 @@ select:focus-visible {
 }
 
 .company-row-meta strong {
+  color: var(--text);
   font-size: 12px;
   font-weight: 500;
 }
@@ -201,12 +496,12 @@ select:focus-visible {
   border-radius: 50%;
   color: var(--muted);
   font-size: 17px;
-  transition: all 0.15s ease;
+  transition: border-color 0.15s ease, color 0.15s ease;
 }
 
 .company-row.expanded .company-expand-icon {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--accent-strong);
+  color: var(--accent-strong);
 }
 
 .company-details {
@@ -229,6 +524,7 @@ select:focus-visible {
 .company-detail-heading {
   display: flex;
   justify-content: space-between;
+  gap: 12px;
   padding: 12px 0;
   border-top: 1px solid var(--border);
   color: var(--muted);
@@ -241,7 +537,7 @@ select:focus-visible {
   justify-content: space-between;
   gap: 15px;
   padding: 13px 0;
-  border-bottom: 1px solid #e9e7e0;
+  border-bottom: 1px solid var(--border);
 }
 
 .company-application > div {
@@ -251,6 +547,7 @@ select:focus-visible {
 }
 
 .company-application strong {
+  color: var(--text);
   font-size: 13px;
   font-weight: 600;
 }
@@ -263,7 +560,7 @@ select:focus-visible {
 .company-detail-footer {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 14px;
   padding-top: 14px;
   color: var(--muted);
   font-size: 11px;
@@ -271,6 +568,7 @@ select:focus-visible {
 
 .companies-empty {
   padding: 40px 0;
+  color: var(--muted);
 }
 
 /* =========================================
@@ -278,107 +576,125 @@ select:focus-visible {
 ========================================= */
 
 .analytics-metrics {
-  border-top: 1px solid var(--text);
-  border-bottom: 1px solid var(--border);
+  border-top-color: var(--border);
+  border-bottom-color: var(--border);
 }
 
 .analytics-metric {
-  padding: 22px 18px;
+  padding-top: 18px;
+  border-top: 3px solid var(--metric-color, var(--accent));
+}
+
+.analytics-metric:nth-child(1) {
+  --metric-color: #7898A5;
+  --metric-value-color: #527784;
+}
+
+.analytics-metric:nth-child(2) {
+  --metric-color: #718D76;
+  --metric-value-color: #58745D;
+}
+
+.analytics-metric:nth-child(3) {
+  --metric-color: #B98277;
+  --metric-value-color: #98685F;
+}
+
+.analytics-metric:nth-child(4) {
+  --metric-color: #B39869;
+  --metric-value-color: #92794D;
 }
 
 .analytics-metric-value {
-  color: var(--text);
-  font-size: 36px;
-}
-
-.analytics-panel {
-  min-width: 0;
+  color: var(--metric-value-color, var(--accent-strong));
 }
 
 .analytics-panel-heading h2 {
-  font-family: var(--serif);
   font-size: 22px;
   font-weight: 600;
 }
 
-.analytics-panel-heading p {
-  line-height: 1.6;
-}
-
-.analytics-empty {
-  display: flex;
-  min-height: 250px;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  padding: 30px;
-  text-align: center;
-}
-
 .analytics-empty-mark {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  margin-bottom: 17px;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  color: var(--accent);
-  font-size: 25px;
-}
-
-.analytics-empty strong {
-  color: var(--text);
-  font-family: var(--serif);
-  font-size: 18px;
-}
-
-.analytics-empty p {
-  max-width: 270px;
-  margin-top: 8px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.7;
+  border-color: var(--border);
+  color: var(--accent-strong);
 }
 
 .trend-bar {
-  background: var(--accent);
-  transition: height 0.3s ease;
+  background: var(--accent-strong);
 }
 
 .trend-bar.zero {
-  height: 2px !important;
   background: var(--border);
+}
+
+.trend-bar-area {
+  background: #E8EBE7;
 }
 
 .distribution-fill {
   background: var(--accent);
-  transition: width 0.3s ease;
 }
 
-.distribution-empty {
-  padding: 25px 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
+.distribution-item:nth-child(1) .distribution-fill {
+  background: #7898A5;
 }
 
-.analytics-note {
-  margin-top: 30px;
+.distribution-item:nth-child(2) .distribution-fill {
+  background: #B39869;
+}
+
+.distribution-item:nth-child(3) .distribution-fill {
+  background: #B98277;
+}
+
+.distribution-item:nth-child(4) .distribution-fill {
+  background: #718D76;
+}
+
+.distribution-item:nth-child(5) .distribution-fill {
+  background: #A87570;
+}
+
+.analytics-note-marker {
+  background: var(--accent);
 }
 
 /* =========================================
-   KANBAN
+   KANBAN BOARD
 ========================================= */
 
+.kanban-intro {
+  border-top-color: var(--border);
+}
+
 .kanban-column {
-  transition: background 0.18s ease, border-color 0.18s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 
 .kanban-column.drag-over {
-  background: #f0eee8;
-  outline: 1px dashed var(--accent);
+  background: var(--accent-soft);
+  outline: 1px dashed var(--accent-strong);
   outline-offset: -5px;
+}
+
+.kanban-column:nth-child(1) .kanban-column-count {
+  color: #527784;
+}
+
+.kanban-column:nth-child(2) .kanban-column-count {
+  color: #92794D;
+}
+
+.kanban-column:nth-child(3) .kanban-column-count {
+  color: #98685F;
+}
+
+.kanban-column:nth-child(4) .kanban-column-count {
+  color: #58745D;
+}
+
+.kanban-column:nth-child(5) .kanban-column-count {
+  color: #A87570;
 }
 
 .kanban-card {
@@ -394,9 +710,9 @@ select:focus-visible {
 }
 
 .kanban-card.is-dragging {
-  opacity: 0.35;
+  opacity: 0.4;
   transform: rotate(1deg);
-  border-color: var(--accent);
+  border-color: var(--accent-strong);
 }
 
 .kanban-empty {
@@ -404,30 +720,20 @@ select:focus-visible {
 }
 
 .kanban-column.drag-over .kanban-empty {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--accent-strong);
+  color: var(--accent-strong);
+}
+
+.kanban-card-actions button:hover {
+  color: var(--accent-strong);
+}
+
+.kanban-card-actions .kanban-delete:hover {
+  color: var(--danger);
 }
 
 /* =========================================
-   GENERAL INTERACTION
-========================================= */
-
-.primary-button {
-  transition: background 0.15s ease, transform 0.15s ease;
-}
-
-.primary-button:hover {
-  transform: translateY(-1px);
-}
-
-.row-action,
-.text-button,
-.kanban-card-actions button {
-  transition: color 0.15s ease;
-}
-
-/* =========================================
-   RESPONSIVE ADJUSTMENTS
+   REDUCED MOTION AND RESPONSIVE DETAILS
 ========================================= */
 
 @media (max-width: 900px) {
