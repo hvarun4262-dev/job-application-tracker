@@ -1,21 +1,108 @@
-<<<<<<< HEAD
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# CareerTrack – Job Application Tracker
 
-Currently, two official plugins are available:
+CareerTrack is a React-based job application tracker that helps users organize their job search, manage applications, monitor progress, and analyze application activity.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Overview Dashboard** – View application statistics and recent activity.
+- **Application Management** – Add, edit, and delete job applications.
+- **Search and Filters** – Search applications, filter by status, and sort results.
+- **Kanban Board** – Track application progress across different stages using drag and drop.
+- **Companies Dashboard** – View companies and the roles applied for.
+- **Analytics Dashboard** – Visualize application activity and status distribution.
+- **Local Storage** – Automatically save application data in the browser.
+- **Data Backup** – Export and import application data using JSON files.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React
+- JavaScript
+- HTML
+- CSS
+- Vite
+- Browser Local Storage
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-=======
-# job-application-tracker
-A React-based job application tracker to manage applications, interviews and career progress.
->>>>>>> 4825fc7e343248a3a170f16d0e91b0aa8d7c87e5
+## Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/hvarun4262-dev/job-application-tracker.git
+```
+
+### 2. Navigate to the project folder
+
+```bash
+cd job-application-tracker
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in your terminal.
+
+## Production Build
+
+To create a production build:
+
+```bash
+npm run build
+```
+
+To preview the production build locally:
+
+```bash
+npm run preview
+```
+
+## Data Storage
+
+CareerTrack uses browser Local Storage to persist application data.
+
+Data is stored locally in the browser and is not automatically synchronized across devices or browsers.
+
+Users can export their application data as a JSON backup and import it when needed.
+
+## Project Structure
+
+```text
+src/
+├── components/
+│   ├── Sidebar.jsx
+│   ├── StatCard.jsx
+│   ├── RecentApplications.jsx
+│   ├── ApplicationForm.jsx
+│   ├── ApplicationFilters.jsx
+│   ├── KanbanBoard.jsx
+│   ├── Companies.jsx
+│   ├── AnalyticsDashboard.jsx
+│   └── DataBackup.jsx
+├── data/
+│   └── initialApplications.js
+├── hooks/
+│   └── useLocalStorage.js
+├── App.jsx
+├── App.css
+├── index.css
+└── main.jsx
+
+index.html
+package.json
+vite.config.js
+```
+
+## Author
+
+Varun Reddy
+
+GitHub: https://github.com/hvarun4262-dev
