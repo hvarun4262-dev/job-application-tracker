@@ -1,8 +1,5 @@
-
-@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap");
-
 :root {
-  font-family: "DM Sans", Arial, sans-serif;
+  font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   color: #171717;
   background: #f7f6f2;
 
@@ -28,12 +25,12 @@ button {
 }
 
 button:focus-visible {
-  outline: 2px solid #ff4f00;
+  outline: 2px solid #c2410c;
   outline-offset: 3px;
 }
 
 ::selection {
-  background: #ff4f00;
+  background: #c2410c;
   color: white;
 }
 
