@@ -1,4 +1,6 @@
 
+import { useMemo } from "react";
+
 const stages = [
   "Applied",
   "Assessment",
@@ -16,17 +18,12 @@ function parseApplicationDate(dateString) {
 
   const [year, month, day] = parts;
 
-  if (
-    !Number.isInteger(year) ||
-    !Number.isInteger(month) ||
-    !Number.isInteger(day)
-  ) {
+  if (!year || month < 1 || month > 12 || day < 1 || day > 31) {
     return null;
   }
 
   const date = new Date(year, month - 1, day);
 
-  // Reject invalid or normalized dates.
   if (
     date.getFullYear() !== year ||
     date.getMonth() !== month - 1 ||
@@ -41,112 +38,97 @@ function parseApplicationDate(dateString) {
 function AnalyticsDashboard({ applications }) {
   const total = applications.length;
 
-  // Count applications in each current status.
-  const stageCounts = stages.reduce((counts, stage) => {
-    counts[stage] = applications.filter(
-      (application) => application.status === stage
-    ).length;
+  const stageCounts = useMemo(
+    () =>
+      stages.reduce((counts, stage) => {
+        counts[stage] = applications.filter(
+          (application) => application.status === stage
+        ).length;
 
-    return counts;
-  }, {});
-
-  // Calculate percentages safely.
-  function getPercentage(count) {
-    return total > 0
-      ? Math.round((count / total) * 100)
-      : 0;
-  }
-
-  const movedBeyondApplied =
-    total - stageCounts.Applied;
-
-  const interviewRate = getPercentage(
-    stageCounts.Interview
+        return counts;
+      }, {}),
+    [applications]
   );
 
-  const offerRate = getPercentage(
-    stageCounts.Offer
-  );
+  const getPercentage = (count) =>
+    total > 0 ? Math.round((count / total) * 100) : 0;
 
-  const progressRate = getPercentage(
-    movedBeyondApplied
-  );
+  const movedBeyondApplied = total - stageCounts.Applied;
 
-  // Generate the latest six calendar months.
-  const currentDate = new Date();
+  const metrics = [
+    {
+      label: "Total applications",
+      value: total,
+      suffix: "",
+      description: "Applications in your records",
+    },
+    {
+      label: "Progressed applications",
+      value: getPercentage(movedBeyondApplied),
+      suffix: "%",
+      description: `${movedBeyondApplied} moved beyond the applied stage`,
+    },
+    {
+      label: "Interview rate",
+      value: getPercentage(stageCounts.Interview),
+      suffix: "%",
+      description: `${stageCounts.Interview} currently at interview`,
+    },
+    {
+      label: "Offer rate",
+      value: getPercentage(stageCounts.Offer),
+      suffix: "%",
+      description: `${stageCounts.Offer} offers received`,
+    },
+  ];
 
-  const monthlyData = Array.from({ length: 6 }, (_, index) => {
-    const monthDate = new Date(
-      currentDate.getFullYear(),
-      currentDate.getMonth() - 5 + index,
-      1
-    );
+  const monthlyData = useMemo(() => {
+    const now = new Date();
 
-    const count = applications.filter((application) => {
-      const applicationDate = parseApplicationDate(
-        application.dateApplied
+    return Array.from({ length: 6 }, (_, index) => {
+      const monthDate = new Date(
+        now.getFullYear(),
+        now.getMonth() - 5 + index,
+        1
       );
 
-      return (
-        applicationDate &&
-        applicationDate.getFullYear() === monthDate.getFullYear() &&
-        applicationDate.getMonth() === monthDate.getMonth()
-      );
-    }).length;
+      const count = applications.filter((application) => {
+        const date = parseApplicationDate(application.dateApplied);
 
-    return {
-      label: monthDate.toLocaleDateString("en-IN", {
-        month: "short",
-      }),
-      year: monthDate.getFullYear(),
-      count,
-    };
-  });
+        return (
+          date &&
+          date.getFullYear() === monthDate.getFullYear() &&
+          date.getMonth() === monthDate.getMonth()
+        );
+      }).length;
+
+      return {
+        label: monthDate.toLocaleDateString("en-IN", {
+          month: "short",
+        }),
+        year: monthDate.getFullYear(),
+        count,
+      };
+    });
+  }, [applications]);
 
   const maxMonthlyCount = Math.max(
     1,
     ...monthlyData.map((month) => month.count)
   );
 
-  // Summary information.
-  const metrics = [
-    {
-      label: "TOTAL APPLICATIONS",
-      value: total,
-      suffix: "",
-      description: "All tracked job applications",
-    },
-    {
-      label: "MOVED BEYOND APPLIED",
-      value: progressRate,
-      suffix: "%",
-      description: `${movedBeyondApplied} applications with an updated stage`,
-    },
-    {
-      label: "INTERVIEW RATE",
-      value: interviewRate,
-      suffix: "%",
-      description: `${stageCounts.Interview} applications currently at interview`,
-    },
-    {
-      label: "OFFER RATE",
-      value: offerRate,
-      suffix: "%",
-      description: `${stageCounts.Offer} offers out of all applications`,
-    },
-  ];
+  const monthlyTotal = monthlyData.reduce(
+    (sum, month) => sum + month.count,
+    0
+  );
 
   return (
     <section className="analytics-dashboard">
-
-      {/* SUMMARY METRICS */}
-
       <div className="analytics-metrics">
-        {metrics.map((metric, index) => (
+        {metrics.map((metric) => (
           <div className="analytics-metric" key={metric.label}>
             <div className="analytics-metric-label">
-              <span>{metric.label}</span>
-              <span>0{index + 1}</span>
+              {metric.label}
             </div>
 
             <div className="analytics-metric-value">
@@ -159,94 +141,79 @@ function AnalyticsDashboard({ applications }) {
         ))}
       </div>
 
-      {/* ANALYTICS CHARTS */}
-
       <div className="analytics-grid">
-
-        {/* MONTHLY APPLICATION TREND */}
-
         <section className="analytics-panel trend-panel">
-
           <div className="analytics-panel-heading">
             <div>
               <span className="section-index">
-                01 / APPLICATION ACTIVITY
+                APPLICATION ACTIVITY
               </span>
-
               <h2>Application trend</h2>
-
-              <p>
-                Number of applications submitted each month.
-              </p>
+              <p>Applications submitted over the last six months.</p>
             </div>
 
-            <span className="analytics-unit">
-              LAST 6 MONTHS
-            </span>
+            <span className="analytics-unit">6 MONTHS</span>
           </div>
 
-          <div
-            className="trend-chart"
-            role="img"
-            aria-label="Monthly application counts for the latest six calendar months"
-          >
-            {monthlyData.map((month) => {
-              const height =
-                (month.count / maxMonthlyCount) * 100;
+          {monthlyTotal === 0 ? (
+            <div className="analytics-empty">
+              <div className="analytics-empty-mark">—</div>
+              <strong>No application activity yet</strong>
+              <p>
+                Applications you add will appear here, grouped by submission
+                month.
+              </p>
+            </div>
+          ) : (
+            <div
+              className="trend-chart"
+              role="img"
+              aria-label="Monthly application counts for the latest six calendar months"
+            >
+              {monthlyData.map((month) => {
+                const height =
+                  month.count === 0
+                    ? 0
+                    : Math.max(
+                        8,
+                        (month.count / maxMonthlyCount) * 100
+                      );
 
-              return (
-                <div
-                  className="trend-column"
-                  key={`${month.year}-${month.label}`}
-                >
-                  <div className="trend-count">
-                    {month.count}
-                  </div>
+                return (
+                  <div
+                    className="trend-column"
+                    key={`${month.year}-${month.label}`}
+                  >
+                    <div className="trend-count">{month.count}</div>
 
-                  <div className="trend-bar-area">
-                    <div
-                      className="trend-bar"
-                      style={{
-                        height: `${height}%`,
-                      }}
-                    ></div>
-                  </div>
+                    <div className="trend-bar-area">
+                      <div
+                        className={`trend-bar ${
+                          month.count === 0 ? "zero" : ""
+                        }`}
+                        style={{ height: `${height}%` }}
+                      />
+                    </div>
 
-                  <div className="trend-month">
-                    {month.label}
+                    <div className="trend-month">{month.label}</div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+          )}
 
           <div className="chart-footnote">
             <span>MONTHLY SUBMISSIONS</span>
-            <span>
-              {monthlyData.reduce(
-                (sum, month) => sum + month.count,
-                0
-              )} APPLICATIONS
-            </span>
+            <span>{monthlyTotal} APPLICATIONS</span>
           </div>
-
         </section>
 
-        {/* APPLICATION STATUS DISTRIBUTION */}
-
         <section className="analytics-panel distribution-panel">
-
           <div className="analytics-panel-heading">
             <div>
-              <span className="section-index">
-                02 / CURRENT STATUS
-              </span>
-
+              <span className="section-index">CURRENT STATUS</span>
               <h2>Status distribution</h2>
-
-              <p>
-                How your applications are currently distributed.
-              </p>
+              <p>Where your applications stand today.</p>
             </div>
           </div>
 
@@ -255,60 +222,51 @@ function AnalyticsDashboard({ applications }) {
             <span>total records</span>
           </div>
 
-          <div className="distribution-list">
+          {total === 0 ? (
+            <div className="distribution-empty">
+              Add an application to see its status here.
+            </div>
+          ) : (
+            <div className="distribution-list">
+              {stages.map((stage) => {
+                const count = stageCounts[stage];
+                const percentage = getPercentage(count);
 
-            {stages.map((stage, index) => {
-              const count = stageCounts[stage];
-              const percentage = getPercentage(count);
+                return (
+                  <div className="distribution-item" key={stage}>
+                    <div className="distribution-heading">
+                      <div className="distribution-name">
+                        <span>{stage}</span>
+                      </div>
 
-              return (
-                <div
-                  className="distribution-item"
-                  key={stage}
-                >
-                  <div className="distribution-heading">
-                    <div className="distribution-name">
-                      <span>{stage}</span>
-                      <span className="distribution-index">
-                        0{index + 1}
-                      </span>
+                      <div className="distribution-values">
+                        <strong>{count}</strong>
+                        <span>{percentage}%</span>
+                      </div>
                     </div>
 
-                    <div className="distribution-values">
-                      <strong>{count}</strong>
-                      <span>{percentage}%</span>
+                    <div className="distribution-track">
+                      <div
+                        className="distribution-fill"
+                        style={{ width: `${percentage}%` }}
+                      />
                     </div>
                   </div>
-
-                  <div className="distribution-track">
-                    <div
-                      className="distribution-fill"
-                      style={{
-                        width: `${percentage}%`,
-                      }}
-                    ></div>
-                  </div>
-                </div>
-              );
-            })}
-
-          </div>
-
+                );
+              })}
+            </div>
+          )}
         </section>
-
       </div>
-
-      {/* ANALYTICS NOTE */}
 
       <section className="analytics-note">
         <span className="analytics-note-marker"></span>
-
         <p>
-          Analytics are calculated from your current application records.
-          Each application is counted once according to its latest status.
+          These figures are based on your saved application records. Status
+          metrics use each application's current status, while the trend chart
+          uses its submission date.
         </p>
       </section>
-
     </section>
   );
 }

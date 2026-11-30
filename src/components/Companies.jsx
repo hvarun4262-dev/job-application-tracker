@@ -1,162 +1,230 @@
 
+import { useMemo, useState } from "react";
+
+const statuses = ["Applied", "Assessment", "Interview", "Offer", "Rejected"];
+
+function formatDate(dateString) {
+  if (!dateString) return "—";
+
+  const [year, month, day] = dateString.split("-").map(Number);
+
+  return new Date(year, month - 1, day).toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+}
+
 function Companies({ applications }) {
-  const companies = Object.values(
-    applications.reduce((grouped, application) => {
+  const [search, setSearch] = useState("");
+  const [expandedCompany, setExpandedCompany] = useState(null);
+
+  const companies = useMemo(() => {
+    const grouped = applications.reduce((result, application) => {
       const name = application.company.trim();
 
-      if (!grouped[name]) {
-        grouped[name] = {
+      if (!result[name]) {
+        result[name] = {
           name,
           applications: [],
         };
       }
 
-      grouped[name].applications.push(application);
-      return grouped;
-    }, {})
+      result[name].applications.push(application);
+      return result;
+    }, {});
+
+    return Object.values(grouped)
+      .map((company) => ({
+        ...company,
+        applications: [...company.applications].sort((a, b) =>
+          b.dateApplied.localeCompare(a.dateApplied)
+        ),
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  }, [applications]);
+
+  const filteredCompanies = companies.filter((company) =>
+    company.name.toLowerCase().includes(search.trim().toLowerCase())
   );
 
-  companies.sort((a, b) => a.name.localeCompare(b.name));
-
-  const getLatestDate = (companyApplications) => {
-    return companyApplications
-      .map((application) => application.dateApplied)
-      .sort()
-      .reverse()[0];
-  };
-
-  const formatDate = (date) => {
-    if (!date) return "—";
-
-    const [year, month, day] = date.split("-");
-    return new Date(year, month - 1, day).toLocaleDateString("en-IN", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-    });
-  };
-
-  const getStatusCount = (companyApplications, status) => {
-    return companyApplications.filter(
-      (application) => application.status === status
-    ).length;
-  };
-
-  if (companies.length === 0) {
-    return (
-      <section className="companies-page">
-        <div className="page-heading">
-          <div>
-            <p className="eyebrow">COMPANY DIRECTORY</p>
-            <h1>Companies</h1>
-            <p className="page-description">
-              Keep track of the companies you've applied to.
-            </p>
-          </div>
-        </div>
-
-        <div className="companies-empty">
-          <h3>No companies yet</h3>
-          <p>Add your first job application to see companies here.</p>
-        </div>
-      </section>
-    );
-  }
-
-  const totalApplications = applications.length;
   const totalInterviews = applications.filter(
     (application) => application.status === "Interview"
   ).length;
+
   const totalOffers = applications.filter(
     (application) => application.status === "Offer"
   ).length;
+
+  function getStatusCount(companyApplications, status) {
+    return companyApplications.filter(
+      (application) => application.status === status
+    ).length;
+  }
+
+  function getLatestDate(companyApplications) {
+    return companyApplications[0]?.dateApplied;
+  }
 
   return (
     <section className="companies-page">
       <div className="page-heading">
         <div>
-          <p className="eyebrow">COMPANY DIRECTORY</p>
+          <p className="eyebrow">YOUR JOB SEARCH</p>
           <h1>Companies</h1>
           <p className="page-description">
-            An overview of every company you've applied to.
+            A directory of the organizations you're pursuing.
           </p>
         </div>
 
         <span className="company-total">
-          {companies.length} COMPANIES
+          {companies.length} {companies.length === 1 ? "COMPANY" : "COMPANIES"}
         </span>
       </div>
 
-      <div className="company-overview">
-        <div>
-          <span>Total Companies</span>
-          <strong>{companies.length}</strong>
-        </div>
+      <div className="company-summary">
+        <p>
+          Tracking <strong>{companies.length}</strong> companies across{" "}
+          <strong>{applications.length}</strong> applications.
+        </p>
 
-        <div>
-          <span>Total Applications</span>
-          <strong>{totalApplications}</strong>
-        </div>
-
-        <div>
-          <span>Interviews</span>
-          <strong>{totalInterviews}</strong>
-        </div>
-
-        <div>
-          <span>Offers</span>
-          <strong>{totalOffers}</strong>
+        <div className="company-summary-details">
+          <span>{totalInterviews} interviews</span>
+          <span>{totalOffers} offers</span>
         </div>
       </div>
 
-      <div className="company-list-heading">
-        <h2>All Companies</h2>
-        <span>{companies.length} RECORDS</span>
+      <div className="company-directory-heading">
+        <div>
+          <h2>Company directory</h2>
+          <p>Open a company to see its application history.</p>
+        </div>
+
+        <span>{filteredCompanies.length} RESULTS</span>
       </div>
 
-      <div className="company-list">
-        {companies.map((company) => {
-          const companyApplications = company.applications;
+      <div className="company-search">
+        <label htmlFor="company-search">SEARCH COMPANIES</label>
+        <input
+          id="company-search"
+          type="search"
+          placeholder="Search by company name..."
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+        />
+      </div>
 
-          return (
-            <article className="company-row" key={company.name}>
-              <div className="company-identity">
-                <h3>{company.name}</h3>
-                <span>
-                  {companyApplications.length}{" "}
-                  {companyApplications.length === 1
-                    ? "application"
-                    : "applications"}
-                </span>
-              </div>
+      {filteredCompanies.length === 0 ? (
+        <div className="companies-empty">
+          <h3>
+            {companies.length === 0
+              ? "No companies yet"
+              : "No matching companies"}
+          </h3>
+          <p>
+            {companies.length === 0
+              ? "Add your first application to build your company directory."
+              : "Try another company name."}
+          </p>
+        </div>
+      ) : (
+        <div className="company-list">
+          {filteredCompanies.map((company, index) => {
+            const records = company.applications;
+            const isExpanded = expandedCompany === company.name;
 
-              <div className="company-roles">
-                {companyApplications.map((application) => (
-                  <div key={application.id}>
-                    {application.role}
+            return (
+              <article
+                className={`company-row ${isExpanded ? "expanded" : ""}`}
+                key={company.name}
+              >
+                <button
+                  type="button"
+                  className="company-row-trigger"
+                  aria-expanded={isExpanded}
+                  onClick={() =>
+                    setExpandedCompany(isExpanded ? null : company.name)
+                  }
+                >
+                  <span className="company-number">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+
+                  <span className="company-identity">
+                    <strong>{company.name}</strong>
+                    <small>
+                      {records.length}{" "}
+                      {records.length === 1 ? "application" : "applications"}
+                    </small>
+                  </span>
+
+                  <span className="company-role-preview">
+                    {records[0]?.role || "No role specified"}
+                    {records.length > 1 && (
+                      <small>+ {records.length - 1} more</small>
+                    )}
+                  </span>
+
+                  <span className="company-row-meta">
+                    <small>LAST APPLIED</small>
+                    <strong>{formatDate(getLatestDate(records))}</strong>
+                  </span>
+
+                  <span className="company-expand-icon">
+                    {isExpanded ? "−" : "+"}
+                  </span>
+                </button>
+
+                {isExpanded && (
+                  <div className="company-details">
+                    <div className="company-detail-heading">
+                      <span>APPLICATION HISTORY</span>
+                      <span>{records.length} RECORDS</span>
+                    </div>
+
+                    <div className="company-application-list">
+                      {records.map((application) => (
+                        <div
+                          className="company-application"
+                          key={application.id}
+                        >
+                          <div>
+                            <strong>{application.role}</strong>
+                            <small>
+                              Applied on {formatDate(application.dateApplied)}
+                            </small>
+                          </div>
+
+                          <span
+                            className={`application-status status-${application.status.toLowerCase()}`}
+                          >
+                            <span className="status-marker"></span>
+                            {application.status}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="company-detail-footer">
+                      {statuses.map((status) => {
+                        const count = getStatusCount(records, status);
+
+                        if (!count) return null;
+
+                        return (
+                          <span key={status}>
+                            {count} {status}
+                          </span>
+                        );
+                      })}
+                    </div>
                   </div>
-                ))}
-              </div>
-
-              <div className="company-statuses">
-                <span>
-                  Interview: {getStatusCount(companyApplications, "Interview")}
-                </span>
-                <span>
-                  Offers: {getStatusCount(companyApplications, "Offer")}
-                </span>
-              </div>
-
-              <div className="company-date">
-                <span>LAST APPLIED</span>
-                <strong>
-                  {formatDate(getLatestDate(companyApplications))}
-                </strong>
-              </div>
-            </article>
-          );
-        })}
-      </div>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      )}
     </section>
   );
 }
