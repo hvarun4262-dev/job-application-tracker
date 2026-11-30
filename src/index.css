@@ -1,7 +1,7 @@
 :root {
   font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  color: #171717;
-  background: #f7f6f2;
+  color: #2b2a27;
+  background: #f4f3ef;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -25,13 +25,13 @@ button {
 }
 
 button:focus-visible {
-  outline: 2px solid #c2410c;
+  outline: 2px solid #55656d;
   outline-offset: 3px;
 }
 
 ::selection {
-  background: #c2410c;
-  color: white;
+  background: #cfd6d9;
+  color: #2b2a27;
 }
 
 #root {

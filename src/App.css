@@ -3,18 +3,22 @@
    DESIGN TOKENS
 ================================= */
 
+/* Muted, low-saturation palette */
 :root {
-  --background: #f7f6f2;
-  --surface: #ffffff;
-  --sidebar: #171717;
-  --text: #171717;
-  --muted: #77766f;
-  --subtle: #a09e96;
-  --border: #deddd6;
-  --accent: #c2410c;
+  --background: #f4f3ef;
+  --surface: #fbfaf8;
+  --sidebar: #eceae4;
+  --text: #2b2a27;
+  --muted: #66645d;
+  --subtle: #6a685f;
+  --border: #dad8d0;
+  --accent: #55656d;        /* slate */
+  --danger: #8a4a43;        /* muted brick */
+  --success: #4f6a57;       /* muted sage */
+  --hover: #e7e5de;
   --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --serif: "Fraunces", Georgia, "Times New Roman", serif;
-  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: var(--sans);      /* no monospace anywhere */
 }
 
 /* =================================
@@ -52,51 +56,53 @@
   top: 0;
   display: flex;
   flex-direction: column;
-  padding: 31px 23px 19px;
+  padding: 31px 20px 19px;
   background: var(--sidebar);
-  color: #f5f5f3;
+  color: var(--text);
+  border-right: 1px solid var(--border);
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 11px;
-  font-size: 19px;
+  gap: 10px;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 700;
   letter-spacing: -0.01em;
-  font-weight: 800;
-  margin-bottom: 62px;
+  margin-bottom: 48px;
 }
 
 .brand-mark {
-  width: 5px;
-  height: 25px;
+  width: 4px;
+  height: 22px;
   background: var(--accent);
 }
 
 .workspace-label {
-  color: #797979;
-  font-family: var(--sans);
-  font-size: 11px;
-  letter-spacing: 1.3px;
-  margin-bottom: 16px;
+  color: var(--subtle);
+  font-size: 12px;
+  margin-bottom: 10px;
+  padding-left: 10px;
 }
 
 .sidebar-nav {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
 }
 
 .nav-item {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 13px 10px;
+  gap: 12px;
+  padding: 11px 10px;
   border: none;
   border-left: 2px solid transparent;
+  border-radius: 4px;
   background: transparent;
-  color: #a1a19c;
+  color: var(--muted);
   cursor: pointer;
   text-align: left;
   font-size: 14px;
@@ -105,57 +111,38 @@
 }
 
 .nav-item:hover {
-  color: #ffffff;
-  background: #222222;
+  color: var(--text);
+  background: var(--hover);
 }
 
 .nav-item.active {
-  color: #ffffff;
+  color: var(--text);
+  font-weight: 600;
   border-left-color: var(--accent);
-  background: #242424;
+  background: #e1dfd7;
 }
 
+/* decorative index numbers removed */
 .nav-number {
-  color: #686868;
-  font-family: var(--mono);
-  font-size: 12px;
-}
-
-.nav-item.active .nav-number {
-  color: var(--accent);
+  display: none;
 }
 
 .sidebar-bottom {
   margin-top: auto;
 }
 
-.sidebar-note {
-  border-top: 1px solid #393939;
-  padding-top: 19px;
-  margin-bottom: 28px;
-}
-
-.note-label {
-  color: #858580;
-  font-family: var(--sans);
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-
-.sidebar-note p {
-  margin-top: 11px;
-  max-width: 160px;
-  color: #deded9;
-  font-size: 15px;
-  line-height: 1.65;
+/* decorative quote + version line removed */
+.sidebar-note,
+.sidebar-version {
+  display: none;
 }
 
 .account-details {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 16px 0;
-  border-top: 1px solid #393939;
+  padding: 16px 0 8px;
+  border-top: 1px solid var(--border);
 }
 
 .account-avatar {
@@ -163,10 +150,11 @@
   height: 32px;
   display: grid;
   place-items: center;
-  background: #373737;
-  color: white;
-  font-family: var(--mono);
+  border-radius: 50%;
+  background: #d9d6cd;
+  color: var(--text);
   font-size: 12px;
+  font-weight: 600;
 }
 
 .account-text {
@@ -180,21 +168,14 @@
 
 .account-text span {
   display: block;
-  color: #858580;
+  color: var(--subtle);
   font-size: 12px;
-  margin-top: 3px;
+  margin-top: 2px;
 }
 
 .account-menu {
-  color: #999999;
+  color: var(--subtle);
   font-size: 19px;
-}
-
-.sidebar-version {
-  color: #696969;
-  font-family: var(--sans);
-  font-size: 11px;
-  letter-spacing: 0.7px;
 }
 
 /* =================================
@@ -427,7 +408,7 @@
 }
 
 .applications-table tbody tr:hover {
-  background: #efeee9;
+  background: var(--hover);
 }
 
 .application-company {
@@ -467,7 +448,7 @@
 .status-marker {
   width: 6px;
   height: 6px;
-  background: #99988f;
+  background: #a09d95;
   border-radius: 50%;
 }
 
@@ -854,8 +835,8 @@
 }
 
 .delete-action:hover {
-  color: #c0392b;
-  border-bottom-color: #c0392b;
+  color: var(--danger);
+  border-bottom-color: var(--danger);
 }
 
 .empty-table {
@@ -878,7 +859,7 @@
   justify-content: center;
   padding: 20px;
   overflow-y: auto;
-  background: rgba(23, 23, 23, 0.65);
+  background: rgba(43, 42, 39, 0.45);
 }
 
 .application-modal {
@@ -886,7 +867,7 @@
   max-width: 540px;
   max-height: 90vh;
   overflow-y: auto;
-  border: 1px solid #171717;
+  border: 1px solid var(--text);
   background: var(--background);
 }
 
@@ -968,7 +949,7 @@
   border: 1px solid var(--border);
   border-radius: 0;
   outline: none;
-  background: #ffffff;
+  background: var(--surface);
   color: var(--text);
   font-family: var(--sans);
   font-size: 14px;
@@ -992,8 +973,8 @@
 .form-error {
   padding: 10px;
   border-left: 2px solid var(--accent);
-  background: #f1e9e4;
-  color: #a13a19;
+  background: #efe8e5;
+  color: var(--danger);
   font-size: 13px;
 }
 
@@ -1696,7 +1677,7 @@
   padding: 14px 12px;
   border: 1px solid var(--border);
   border-radius: 0;
-  background: #ffffff;
+  background: var(--surface);
   cursor: grab;
   transition: opacity 0.15s ease, border-color 0.15s ease;
   user-select: none;
@@ -1778,7 +1759,7 @@
   border: 1px solid var(--border);
   border-radius: 0;
   outline: none;
-  background: #ffffff;
+  background: var(--surface);
   color: var(--text);
   font-family: var(--sans);
   font-size: 11px;
@@ -1816,8 +1797,8 @@
 }
 
 .kanban-card-actions .kanban-delete:hover {
-  color: #c0392b;
-  border-bottom-color: #c0392b;
+  color: var(--danger);
+  border-bottom-color: var(--danger);
 }
 
 /* Footer */
@@ -1934,11 +1915,11 @@
 }
 
 .backup-message.success {
-  color: #28784c;
+  color: var(--success);
 }
 
 .backup-message.error {
-  color: #bd382b;
+  color: var(--danger);
 }
 
 /* RESPONSIVE BACKUP SECTION */
@@ -2034,7 +2015,7 @@
 .company-list-heading span {
   font-family: var(--mono);
   font-size: 12px;
-  color: #b68787;
+  color: #777;
   letter-spacing: 1px;
 }
 
@@ -2223,4 +2204,85 @@ h1, h2, h3 {
 .brand {
   font-family: var(--serif);
   font-weight: 700;
+}
+
+
+/* =================================
+   CALMER, LESS TEMPLATED DETAILS
+================================= */
+
+body {
+  font-variant-numeric: tabular-nums;
+}
+
+/* drop the "YOUR JOB SEARCH" style eyebrows and "01 / ACTIVITY" numbering */
+.eyebrow,
+.page-eyebrow,
+.section-index {
+  display: none;
+}
+
+/* smaller, calmer page titles */
+.page-header h1,
+.page-heading h1,
+.placeholder-page h1 {
+  margin-top: 0;
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.section-heading h2 {
+  margin-top: 0;
+  font-size: 22px;
+  letter-spacing: -0.005em;
+}
+
+.page-header,
+.page-heading {
+  margin-bottom: 36px;
+}
+
+/* ALL-CAPS tracked labels -> normal sentence case */
+.applications-table th,
+.stats-heading,
+.stat-label,
+.filter-control label,
+.form-field label,
+.analytics-metric-label,
+.header-date span,
+.kanban-card-status label {
+  text-transform: lowercase;
+  letter-spacing: 0.01em;
+  font-weight: 500;
+}
+
+.applications-table th::first-letter,
+.stats-heading::first-letter,
+.stat-label::first-letter,
+.filter-control label::first-letter,
+.form-field label::first-letter,
+.analytics-metric-label::first-letter,
+.header-date span::first-letter,
+.kanban-card-status label::first-letter {
+  text-transform: uppercase;
+}
+
+/* big numbers: plain, not techy */
+.stat-value,
+.analytics-metric-value {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* softer corners on controls and cards */
+.primary-button,
+.secondary-button,
+.application-modal,
+input,
+select,
+textarea {
+  border-radius: 6px;
 }
