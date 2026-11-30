@@ -1861,3 +1861,108 @@
     flex-direction: column;
   }
 }
+
+
+/* =================================
+   DATA BACKUP SECTION
+================================= */
+
+.data-backup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 19px 0;
+  margin-bottom: 24px;
+  border-top: 1px solid var(--text);
+  border-bottom: 1px solid var(--border);
+}
+
+.backup-heading {
+  min-width: 220px;
+  flex: 1;
+}
+
+.backup-heading h2 {
+  margin-top: 9px;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.backup-heading p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.backup-record-count {
+  margin-top: 10px;
+  color: var(--subtle);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.5px;
+}
+
+.backup-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.backup-actions .secondary-button,
+.backup-actions .primary-button {
+  min-height: 39px;
+  font-size: 10px;
+}
+
+.backup-file-input {
+  display: none;
+}
+
+.backup-message {
+  flex-basis: 100%;
+  margin-top: -5px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.backup-message.success {
+  color: #28784c;
+}
+
+.backup-message.error {
+  color: #bd382b;
+}
+
+/* RESPONSIVE BACKUP SECTION */
+
+@media (max-width: 650px) {
+  .data-backup {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .backup-actions {
+    width: 100%;
+  }
+
+  .backup-actions button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 370px) {
+  .backup-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .backup-actions button {
+    width: 100%;
+  }
+}

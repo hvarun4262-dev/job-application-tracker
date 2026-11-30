@@ -8,6 +8,7 @@ import ApplicationForm from "./components/ApplicationForm";
 import ApplicationFilters from "./components/ApplicationFilters";
 import KanbanBoard from "./components/KanbanBoard";
 import AnalyticsDashboard from "./components/AnalyticsDashboard";
+import DataBackup from "./components/DataBackup";
 
 import { initialApplications } from "./data/initialApplications";
 import useLocalStorage from "./hooks/useLocalStorage";
@@ -25,7 +26,7 @@ const pipelineStages = [
 function App() {
   const [activePage, setActivePage] = useState("Overview");
 
-  // Persist application data using our custom hook.
+  // Persistent application records.
   const [applications, setApplications] = useLocalStorage(
     "careertrack_applications_v1",
     initialApplications
@@ -97,7 +98,7 @@ function App() {
     );
   }
 
-  // UPDATE STATUS FROM KANBAN
+  // UPDATE APPLICATION STATUS FROM KANBAN
   function handleStatusChange(id, newStatus) {
     setApplications((currentApplications) =>
       currentApplications.map((application) =>
@@ -108,11 +109,33 @@ function App() {
     );
   }
 
-  // CLEAR FILTERS
+  // CLEAR SEARCH AND FILTERS
   function clearFilters() {
     setSearchQuery("");
     setStatusFilter("all");
     setSortBy("newest");
+  }
+
+  // NEW: IMPORT APPLICATION BACKUP
+  function handleImportApplications(importedApplications) {
+    const confirmed = window.confirm(
+      `Import ${importedApplications.length} applications and replace your current ${applications.length} records? This action cannot be undone.`
+    );
+
+    if (!confirmed) {
+      return false;
+    }
+
+    setApplications(importedApplications);
+
+    // Reset search and filters after importing.
+    clearFilters();
+
+    // Close any open edit form.
+    setIsFormOpen(false);
+    setEditingApplication(null);
+
+    return true;
   }
 
   // SEARCH AND FILTER
@@ -295,10 +318,7 @@ function App() {
                       : 0;
 
                     return (
-                      <div
-                        className="pipeline-item"
-                        key={stage}
-                      >
+                      <div className="pipeline-item" key={stage}>
                         <div className="pipeline-info">
                           <span className="pipeline-number">
                             0{index + 1}
@@ -374,6 +394,13 @@ function App() {
               </div>
             </header>
 
+            {/* DATA BACKUP */}
+
+            <DataBackup
+              applications={applications}
+              onImport={handleImportApplications}
+            />
+
             <ApplicationFilters
               searchQuery={searchQuery}
               onSearchChange={setSearchQuery}
@@ -410,7 +437,7 @@ function App() {
 
         ) : activePage === "Kanban Board" ? (
 
-          /* KANBAN BOARD PAGE */
+          /* KANBAN BOARD */
 
           <div className="dashboard-container kanban-page">
 
