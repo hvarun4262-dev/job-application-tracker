@@ -1,0 +1,512 @@
+/* =========================================
+   CAREERTRACK - DARK THEME
+   Light theme remains the default in App.css.
+   App.jsx sets data-theme="dark" on <html>.
+========================================= */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #171F22;
+  --surface: #202A2E;
+  --sidebar: #26383E;
+
+  --text: #E8EFEB;
+  --muted: #B4C1BC;
+  --subtle: #93A49D;
+  --border: #3B4B4F;
+
+  --accent: #91B2BA;
+  --accent-soft: #2D4348;
+  --accent-strong: #A8C7CD;
+
+  --danger: #D59A93;
+  --success: #9ABD9F;
+  --warning: #D3B77F;
+  --info: #A0BDCE;
+
+  --hover: #293A3E;
+}
+
+/* Page and application surfaces */
+:root[data-theme="dark"],
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] #root,
+:root[data-theme="dark"] .app-shell,
+:root[data-theme="dark"] .app-layout,
+:root[data-theme="dark"] .main-content {
+  color: var(--text);
+  background-color: var(--background);
+}
+
+:root[data-theme="dark"] ::selection {
+  color: #172226;
+  background: #A8C7CD;
+}
+
+:root[data-theme="dark"] .sidebar {
+  background: var(--sidebar);
+  border-right-color: #40545A;
+}
+
+:root[data-theme="dark"] .sidebar .brand,
+:root[data-theme="dark"] .sidebar .account-text p {
+  color: #F0F3EF;
+}
+
+:root[data-theme="dark"] .workspace-label,
+:root[data-theme="dark"] .account-text span,
+:root[data-theme="dark"] .account-menu {
+  color: #C0CECA;
+}
+
+:root[data-theme="dark"] .account-details {
+  border-top-color: rgba(235, 244, 239, 0.18);
+}
+
+:root[data-theme="dark"] .account-avatar {
+  color: #26383E;
+  background: #D0C19D;
+}
+
+/* Theme switch — visible on desktop and mobile */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 43px;
+  margin-top: 25px;
+  padding: 9px 11px;
+  border: 1px solid rgba(244, 248, 244, 0.24);
+  border-radius: 5px;
+  color: #F0F3EF;
+  background: rgba(255, 255, 255, 0.07);
+  text-align: left;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(244, 248, 244, 0.42);
+}
+
+.theme-toggle-symbol {
+  width: 19px;
+  font-size: 17px;
+  line-height: 1;
+  text-align: center;
+}
+
+.theme-toggle-label {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.theme-toggle-state {
+  color: #D1DDD7;
+  font-size: 9px;
+  letter-spacing: 0.8px;
+}
+
+/* Headings, labels and supporting text */
+:root[data-theme="dark"] .page-heading h1,
+:root[data-theme="dark"] .page-header h1,
+:root[data-theme="dark"] .section-heading h2,
+:root[data-theme="dark"] .analytics-panel-heading h2,
+:root[data-theme="dark"] .company-directory-heading h2,
+:root[data-theme="dark"] .backup-heading h2,
+:root[data-theme="dark"] .stat-value,
+:root[data-theme="dark"] .analytics-metric-value {
+  color: var(--accent-strong);
+}
+
+:root[data-theme="dark"] .page-description,
+:root[data-theme="dark"] .section-heading p,
+:root[data-theme="dark"] .analytics-panel-heading p,
+:root[data-theme="dark"] .company-directory-heading p,
+:root[data-theme="dark"] .backup-heading p,
+:root[data-theme="dark"] .stat-label,
+:root[data-theme="dark"] .stat-description,
+:root[data-theme="dark"] .analytics-metric p,
+:root[data-theme="dark"] .company-role-preview,
+:root[data-theme="dark"] .company-identity small,
+:root[data-theme="dark"] .company-role-preview small,
+:root[data-theme="dark"] .company-application small,
+:root[data-theme="dark"] .company-detail-footer,
+:root[data-theme="dark"] .table-footer,
+:root[data-theme="dark"] .application-date,
+:root[data-theme="dark"] .row-action,
+:root[data-theme="dark"] .pipeline-name,
+:root[data-theme="dark"] .distribution-name,
+:root[data-theme="dark"] .analytics-note p,
+:root[data-theme="dark"] .company-list-heading span,
+:root[data-theme="dark"] .company-overview span {
+  color: var(--muted);
+}
+
+:root[data-theme="dark"] .company-name,
+:root[data-theme="dark"] .company-identity strong,
+:root[data-theme="dark"] .company-row-meta strong,
+:root[data-theme="dark"] .company-application strong,
+:root[data-theme="dark"] .pipeline-count,
+:root[data-theme="dark"] .pipeline-summary strong,
+:root[data-theme="dark"] .distribution-values strong,
+:root[data-theme="dark"] .distribution-total strong,
+:root[data-theme="dark"] .trend-count,
+:root[data-theme="dark"] .header-date strong,
+:root[data-theme="dark"] .company-overview strong {
+  color: var(--text);
+}
+
+/* Navigation and links */
+:root[data-theme="dark"] .nav-item {
+  color: #D0DAD6;
+}
+
+:root[data-theme="dark"] .nav-item:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .nav-item.active {
+  color: #FFFFFF;
+  background: rgba(205, 226, 221, 0.13);
+  border-left-color: #C8B58D;
+}
+
+:root[data-theme="dark"] .text-button,
+:root[data-theme="dark"] .text-button span {
+  color: var(--accent-strong);
+  border-bottom-color: var(--accent-strong);
+}
+
+:root[data-theme="dark"] .text-button:hover,
+:root[data-theme="dark"] .row-action:hover {
+  color: #D5E6E8;
+}
+
+/* Buttons */
+:root[data-theme="dark"] .primary-button {
+  color: #F8FAF8;
+  background: #426B76;
+  border-color: #426B76;
+}
+
+:root[data-theme="dark"] .primary-button:hover {
+  background: #527F89;
+  border-color: #527F89;
+}
+
+:root[data-theme="dark"] .secondary-button {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] .secondary-button:hover {
+  color: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+
+/* Tables and dividers */
+:root[data-theme="dark"] .applications-table thead,
+:root[data-theme="dark"] .applications-table td,
+:root[data-theme="dark"] .company-list,
+:root[data-theme="dark"] .company-row,
+:root[data-theme="dark"] .company-detail-heading,
+:root[data-theme="dark"] .company-application,
+:root[data-theme="dark"] .company-summary,
+:root[data-theme="dark"] .analytics-metrics,
+:root[data-theme="dark"] .analytics-note,
+:root[data-theme="dark"] .filters-section,
+:root[data-theme="dark"] .data-backup,
+:root[data-theme="dark"] .kanban-intro,
+:root[data-theme="dark"] .kanban-footer,
+:root[data-theme="dark"] .pipeline-item,
+:root[data-theme="dark"] .dashboard-footer {
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] .applications-table tbody tr:hover,
+:root[data-theme="dark"] .company-row-trigger:hover,
+:root[data-theme="dark"] .company-row.expanded .company-row-trigger {
+  background: var(--hover);
+}
+
+:root[data-theme="dark"] .empty-table,
+:root[data-theme="dark"] .companies-empty {
+  color: var(--muted);
+}
+
+/* Application status labels */
+:root[data-theme="dark"] .application-status.status-applied {
+  color: #A9D0D9;
+  background: #2B4249;
+}
+
+:root[data-theme="dark"] .application-status.status-assessment {
+  color: #E0C58F;
+  background: #49402D;
+}
+
+:root[data-theme="dark"] .application-status.status-interview {
+  color: #DCA99C;
+  background: #4A3835;
+}
+
+:root[data-theme="dark"] .application-status.status-offer {
+  color: #A9CDAE;
+  background: #2D4637;
+}
+
+:root[data-theme="dark"] .application-status.status-rejected {
+  color: #D9A3A0;
+  background: #493639;
+}
+
+/* Filters, search and form fields */
+:root[data-theme="dark"] .filter-control input,
+:root[data-theme="dark"] .filter-control select,
+:root[data-theme="dark"] .company-search input,
+:root[data-theme="dark"] .form-field input,
+:root[data-theme="dark"] .form-field select,
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea {
+  color: var(--text);
+  background-color: var(--surface);
+  border-color: var(--border);
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: var(--subtle);
+  opacity: 1;
+}
+
+:root[data-theme="dark"] .filter-control input:focus,
+:root[data-theme="dark"] .filter-control select:focus,
+:root[data-theme="dark"] .company-search input:focus,
+:root[data-theme="dark"] .form-field input:focus,
+:root[data-theme="dark"] .form-field select:focus {
+  border-color: var(--accent-strong);
+}
+
+:root[data-theme="dark"] .filter-control select {
+  background-color: var(--surface);
+}
+
+:root[data-theme="dark"] .filter-control label,
+:root[data-theme="dark"] .form-field label,
+:root[data-theme="dark"] .company-search label,
+:root[data-theme="dark"] .filter-results,
+:root[data-theme="dark"] .clear-filters-button {
+  color: var(--muted);
+}
+
+:root[data-theme="dark"] .filter-active-label {
+  color: var(--accent-strong);
+}
+
+:root[data-theme="dark"] .form-error {
+  color: #E0A6A0;
+  background: #3B292B;
+  border-left-color: var(--danger);
+}
+
+/* Modal */
+:root[data-theme="dark"] .modal-backdrop {
+  background: rgba(5, 10, 12, 0.74);
+}
+
+:root[data-theme="dark"] .application-modal {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] .modal-header,
+:root[data-theme="dark"] .modal-actions {
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] .modal-header h2,
+:root[data-theme="dark"] .modal-close {
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .modal-header p {
+  color: var(--muted);
+}
+
+/* Analytics and charts */
+:root[data-theme="dark"] .analytics-metric {
+  border-right-color: var(--border);
+}
+
+:root[data-theme="dark"] .trend-bar-area {
+  background: #29383C;
+}
+
+:root[data-theme="dark"] .trend-bar {
+  background: #83AAB4;
+}
+
+:root[data-theme="dark"] .trend-bar.zero {
+  background: #46565A;
+}
+
+:root[data-theme="dark"] .distribution-track,
+:root[data-theme="dark"] .progress-track {
+  background: #354448;
+}
+
+:root[data-theme="dark"] .distribution-fill {
+  background: #83AAB4;
+}
+
+:root[data-theme="dark"] .distribution-item:nth-child(1) .distribution-fill {
+  background: #83AAB4;
+}
+
+:root[data-theme="dark"] .distribution-item:nth-child(2) .distribution-fill {
+  background: #C5A96F;
+}
+
+:root[data-theme="dark"] .distribution-item:nth-child(3) .distribution-fill {
+  background: #C38D83;
+}
+
+:root[data-theme="dark"] .distribution-item:nth-child(4) .distribution-fill {
+  background: #88AD8D;
+}
+
+:root[data-theme="dark"] .distribution-item:nth-child(5) .distribution-fill {
+  background: #C28B87;
+}
+
+:root[data-theme="dark"] .analytics-empty-mark {
+  border-color: var(--border);
+  color: var(--accent-strong);
+}
+
+/* Kanban board */
+:root[data-theme="dark"] .kanban-column {
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] .kanban-column.drag-over {
+  background: var(--accent-soft);
+}
+
+:root[data-theme="dark"] .kanban-column-count,
+:root[data-theme="dark"] .kanban-stage-index {
+  color: var(--accent-strong);
+}
+
+:root[data-theme="dark"] .kanban-card {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] .kanban-card-company,
+:root[data-theme="dark"] .kanban-card-role,
+:root[data-theme="dark"] .kanban-card-date,
+:root[data-theme="dark"] .kanban-card-status label {
+  color: var(--muted);
+}
+
+:root[data-theme="dark"] .kanban-card-id {
+  color: var(--subtle);
+}
+
+:root[data-theme="dark"] .kanban-empty {
+  color: var(--muted);
+  border-color: var(--border);
+}
+
+/* Company directory */
+:root[data-theme="dark"] .company-total {
+  color: var(--muted);
+  border-left-color: var(--accent);
+}
+
+:root[data-theme="dark"] .company-row-meta small,
+:root[data-theme="dark"] .company-number,
+:root[data-theme="dark"] .company-directory-heading > span {
+  color: var(--subtle);
+}
+
+:root[data-theme="dark"] .company-expand-icon {
+  color: var(--muted);
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] .company-row.expanded .company-expand-icon {
+  color: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+
+/* Progress bars and miscellaneous fixed light colours */
+:root[data-theme="dark"] .progress-fill {
+  background: #83AAB4;
+}
+
+:root[data-theme="dark"] .pipeline-number,
+:root[data-theme="dark"] .backup-record-count,
+:root[data-theme="dark"] .analytics-unit,
+:root[data-theme="dark"] .chart-footnote,
+:root[data-theme="dark"] .kanban-intro p,
+:root[data-theme="dark"] .kanban-intro span,
+:root[data-theme="dark"] .kanban-footer {
+  color: var(--subtle);
+}
+
+:root[data-theme="dark"] .company-overview,
+:root[data-theme="dark"] .company-overview > div,
+:root[data-theme="dark"] .company-list-heading,
+:root[data-theme="dark"] .companies-empty,
+:root[data-theme="dark"] .company-total {
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] .company-roles div,
+:root[data-theme="dark"] .company-statuses span,
+:root[data-theme="dark"] .company-date span {
+  color: var(--muted);
+}
+
+/* Smoothly blend between themes without animating layout */
+html,
+body,
+.app-shell,
+.main-content,
+.sidebar,
+.applications-table tbody tr,
+.kanban-card,
+.company-row-trigger,
+.application-modal,
+.theme-toggle {
+  transition-property: color, background-color, border-color;
+  transition-duration: 180ms;
+  transition-timing-function: ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  .app-shell,
+  .main-content,
+  .sidebar,
+  .applications-table tbody tr,
+  .kanban-card,
+  .company-row-trigger,
+  .application-modal,
+  .theme-toggle {
+    transition: none !important;
+  }
+}

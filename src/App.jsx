@@ -1,5 +1,4 @@
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import Sidebar from "./components/Sidebar";
 import StatCard from "./components/StatCard";
@@ -16,8 +15,19 @@ import useLocalStorage from "./hooks/useLocalStorage";
 
 import "./App.css";
 
+function getInitialTheme() {
+  try {
+    return window.localStorage.getItem("careertrack_theme") === "dark"
+      ? "dark"
+      : "light";
+  } catch {
+    return "light";
+  }
+}
+
 function App() {
   const [activePage, setActivePage] = useState("Overview");
+  const [theme, setTheme] = useState(getInitialTheme);
 
   const [applications, setApplications] = useLocalStorage(
     "careertrack_applications_v1",
@@ -30,6 +40,23 @@ function App() {
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
   const [sortBy, setSortBy] = useState("newest");
+
+  // Apply the selected theme and remember it for the next visit.
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+
+    try {
+      window.localStorage.setItem("careertrack_theme", theme);
+    } catch {
+      // The theme still works for this session if storage is unavailable.
+    }
+  }, [theme]);
+
+  const handleToggleTheme = () => {
+    setTheme((currentTheme) =>
+      currentTheme === "dark" ? "light" : "dark"
+    );
+  };
 
   const openAddForm = () => {
     setEditingApplication(null);
@@ -333,6 +360,8 @@ function App() {
       <Sidebar
         activePage={activePage}
         onNavigate={setActivePage}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
       />
 
       <main className="main-content">
