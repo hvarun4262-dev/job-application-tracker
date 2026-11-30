@@ -329,7 +329,7 @@ function App() {
   };
 
   return (
-    <div className="app-layout">
+    <div className="app-shell">
       <Sidebar
         activePage={activePage}
         onNavigate={setActivePage}
