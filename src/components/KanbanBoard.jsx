@@ -14,11 +14,11 @@ function formatDate(dateString) {
 
   const [year, month, day] = dateString.split("-").map(Number);
 
-  return new Intl.DateTimeFormat("en-IN", {
+  return new Date(year, month - 1, day).toLocaleDateString("en-IN", {
     day: "2-digit",
     month: "short",
     year: "numeric",
-  }).format(new Date(year, month - 1, day));
+  });
 }
 
 function KanbanBoard({
@@ -30,28 +30,20 @@ function KanbanBoard({
   const [draggingId, setDraggingId] = useState(null);
   const [dragOverStage, setDragOverStage] = useState(null);
 
-  // Start dragging an application.
-  function handleDragStart(event, applicationId) {
-    event.dataTransfer.setData(
-      "text/plain",
-      String(applicationId)
-    );
-
+  function handleDragStart(event, application) {
+    event.dataTransfer.setData("text/plain", String(application.id));
     event.dataTransfer.effectAllowed = "move";
 
-    setDraggingId(applicationId);
+    setDraggingId(application.id);
   }
 
-  // Allow applications to be dropped into a column.
   function handleDragOver(event, stage) {
     event.preventDefault();
-
     event.dataTransfer.dropEffect = "move";
 
     setDragOverStage(stage);
   }
 
-  // Handle dropping an application into another column.
   function handleDrop(event, newStatus) {
     event.preventDefault();
 
@@ -59,7 +51,14 @@ function KanbanBoard({
       event.dataTransfer.getData("text/plain")
     );
 
-    if (Number.isInteger(applicationId) && applicationId > 0) {
+    const application = applications.find(
+      (item) => item.id === applicationId
+    );
+
+    if (
+      application &&
+      application.status !== newStatus
+    ) {
       onStatusChange(applicationId, newStatus);
     }
 
@@ -67,7 +66,6 @@ function KanbanBoard({
     setDragOverStage(null);
   }
 
-  // Clear drag state when dragging ends.
   function handleDragEnd() {
     setDraggingId(null);
     setDragOverStage(null);
@@ -75,41 +73,37 @@ function KanbanBoard({
 
   return (
     <section className="kanban-section">
-
       <div className="kanban-intro">
-        <p>
-          DRAG APPLICATIONS BETWEEN STAGES TO UPDATE THEIR STATUS.
-        </p>
-
-        <span>
-          {applications.length} TOTAL RECORDS
-        </span>
+        <p>DRAG APPLICATIONS TO UPDATE THEIR STATUS.</p>
+        <span>{applications.length} TOTAL RECORDS</span>
       </div>
 
       <div className="kanban-board">
         {stages.map((stage, index) => {
-
-          // Get applications belonging to this stage.
           const stageApplications = applications.filter(
             (application) => application.status === stage
           );
 
+          const isDragOver = dragOverStage === stage;
+
           return (
             <section
               className={`kanban-column ${
-                dragOverStage === stage ? "drag-over" : ""
+                isDragOver ? "drag-over" : ""
               }`}
               key={stage}
               onDragOver={(event) => handleDragOver(event, stage)}
+              onDragLeave={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) {
+                  setDragOverStage(null);
+                }
+              }}
               onDrop={(event) => handleDrop(event, stage)}
             >
-
-              {/* COLUMN HEADER */}
-
               <header className="kanban-column-header">
                 <div className="kanban-column-title">
                   <span className="kanban-stage-index">
-                    0{index + 1}
+                    {String(index + 1).padStart(2, "0")}
                   </span>
 
                   <h2>{stage}</h2>
@@ -120,13 +114,12 @@ function KanbanBoard({
                 </span>
               </header>
 
-              {/* APPLICATION CARDS */}
-
               <div className="kanban-column-body">
-
                 {stageApplications.length === 0 ? (
                   <div className="kanban-empty">
-                    Drop an application here
+                    {isDragOver
+                      ? "Release to move here"
+                      : "No applications in this stage"}
                   </div>
                 ) : (
                   stageApplications.map((application) => (
@@ -139,11 +132,10 @@ function KanbanBoard({
                       key={application.id}
                       draggable
                       onDragStart={(event) =>
-                        handleDragStart(event, application.id)
+                        handleDragStart(event, application)
                       }
                       onDragEnd={handleDragEnd}
                     >
-
                       <div className="kanban-card-header">
                         <span className="kanban-card-company">
                           {application.company}
@@ -162,12 +154,8 @@ function KanbanBoard({
                         APPLIED ON {formatDate(application.dateApplied)}
                       </div>
 
-                      {/* ALTERNATIVE WAY TO CHANGE STATUS */}
-
                       <div className="kanban-card-status">
-                        <label
-                          htmlFor={`status-${application.id}`}
-                        >
+                        <label htmlFor={`status-${application.id}`}>
                           MOVE TO
                         </label>
 
@@ -183,17 +171,12 @@ function KanbanBoard({
                           }
                         >
                           {stages.map((option) => (
-                            <option
-                              value={option}
-                              key={option}
-                            >
+                            <option value={option} key={option}>
                               {option}
                             </option>
                           ))}
                         </select>
                       </div>
-
-                      {/* CARD ACTIONS */}
 
                       <div className="kanban-card-actions">
                         <button
@@ -211,11 +194,9 @@ function KanbanBoard({
                           Delete
                         </button>
                       </div>
-
                     </article>
                   ))
                 )}
-
               </div>
             </section>
           );
@@ -226,7 +207,6 @@ function KanbanBoard({
         <span>5 APPLICATION STAGES</span>
         <span>STATUS UPDATES REFLECT ACROSS CAREERTRACK.</span>
       </div>
-
     </section>
   );
 }
