@@ -89,8 +89,12 @@ function Companies({ applications }) {
         </p>
 
         <div className="company-summary-details">
-          <span>{totalInterviews} interviews</span>
-          <span>{totalOffers} offers</span>
+          <span>
+            {totalInterviews} {totalInterviews === 1 ? "interview" : "interviews"}
+          </span>
+          <span>
+            {totalOffers} {totalOffers === 1 ? "offer" : "offers"}
+          </span>
         </div>
       </div>
 
@@ -179,7 +183,7 @@ function Companies({ applications }) {
                   <div className="company-details">
                     <div className="company-detail-heading">
                       <span>APPLICATION HISTORY</span>
-                      <span>{records.length} RECORDS</span>
+                      <span>{records.length} {records.length === 1 ? "RECORD" : "RECORDS"}</span>
                     </div>
 
                     <div className="company-application-list">

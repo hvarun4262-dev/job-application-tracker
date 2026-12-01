@@ -140,10 +140,6 @@ function KanbanBoard({
                         <span className="kanban-card-company">
                           {application.company}
                         </span>
-
-                        <span className="kanban-card-id">
-                          #{application.id}
-                        </span>
                       </div>
 
                       <h3 className="kanban-card-role">

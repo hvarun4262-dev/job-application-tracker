@@ -12,7 +12,7 @@ function ApplicationFilters({
 }) {
   const hasActiveFilters =
     searchQuery.trim() !== "" ||
-    statusFilter !== "all" ||
+    statusFilter !== "All" ||
     sortBy !== "newest";
 
   return (
@@ -49,7 +49,7 @@ function ApplicationFilters({
               onStatusChange(event.target.value)
             }
           >
-            <option value="all">All statuses</option>
+            <option value="All">All statuses</option>
             <option value="Applied">Applied</option>
             <option value="Assessment">Assessment</option>
             <option value="Interview">Interview</option>
