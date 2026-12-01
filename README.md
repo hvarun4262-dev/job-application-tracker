@@ -1,29 +1,64 @@
+# CareerTrack — Job Application Tracker
 
-# CareerTrack – Job Application Tracker
-
-CareerTrack is a React-based job application tracker that helps users organize their job search, manage applications, monitor progress, and analyze application activity.
+CareerTrack is a React application for keeping a job search organized in one place. Track applications, follow each opportunity through its hiring stages, keep a directory of companies, and review progress from a simple dashboard.
 
 ## Features
 
-- **Overview Dashboard** – View application statistics and recent activity.
-- **Application Management** – Add, edit, and delete job applications.
-- **Search and Filters** – Search applications, filter by status, and sort results.
-- **Kanban Board** – Track application progress across different stages using drag and drop.
-- **Companies Dashboard** – View companies and the roles applied for.
-- **Analytics Dashboard** – Visualize application activity and status distribution.
-- **Local Storage** – Automatically save application data in the browser.
-- **Data Backup** – Export and import application data using JSON files.
+### Overview
+- See the total number of applications, applications in progress, interviews, and offers.
+- Review your five most recent applications.
+
+### Application management
+- Add, edit, and delete application records.
+- Search by company or job role.
+- Filter by application status.
+- Sort by application date or company name.
+
+Each application record includes:
+- Company
+- Job role
+- Date applied
+- Current status
+
+Supported statuses: **Applied**, **Assessment**, **Interview**, **Offer**, and **Rejected**.
+
+### Kanban board
+- View applications grouped by hiring stage.
+- Drag and drop an application between columns to update its status.
+- Change a status from the card's dropdown as an alternative.
+
+### Companies
+- View a directory of companies based on your saved applications.
+- Search the directory by company name.
+- Expand a company to see its application history and statuses.
+
+### Analytics
+- View application and progression metrics.
+- See application submissions over the latest six calendar months.
+- Review the current distribution of applications across statuses.
+
+### Light and dark themes
+- Switch between light mode and dark mode from the sidebar.
+- Your theme choice is saved in browser Local Storage and restored on your next visit.
+
+### Data backup
+- Export your application records to a JSON backup file.
+- Import a previously exported CareerTrack JSON backup.
+- Importing a backup replaces the current application records after confirmation.
 
 ## Tech Stack
 
-- React
-- JavaScript
-- HTML
-- CSS
-- Vite
-- Browser Local Storage
+- **React** — UI components and application state
+- **JavaScript** — application logic
+- **CSS** — layout, responsive styling, and light/dark themes
+- **Vite** — development server and production build
+- **Browser Local Storage** — persistence for application records and theme preference
 
 ## Getting Started
+
+### Prerequisites
+
+Install Node.js and npm.
 
 ### 1. Clone the repository
 
@@ -31,7 +66,7 @@ CareerTrack is a React-based job application tracker that helps users organize t
 git clone https://github.com/hvarun4262-dev/job-application-tracker.git
 ```
 
-### 2. Navigate to the project folder
+### 2. Open the project folder
 
 ```bash
 cd job-application-tracker
@@ -49,29 +84,38 @@ npm install
 npm run dev
 ```
 
-Open the local URL displayed in your terminal.
+Open the local URL printed in the terminal.
 
-## Production Build
+## Available Scripts
 
-To create a production build:
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server. |
+| `npm run build` | Create the production build in `dist/`. |
+| `npm run preview` | Preview the production build locally. |
+| `npm run lint` | Run ESLint. |
+
+## Build for Production
+
+Create an optimized production build:
 
 ```bash
 npm run build
 ```
 
-To preview the production build locally:
+To preview that build locally:
 
 ```bash
 npm run preview
 ```
 
-## Data Storage
+## Data and Privacy
 
-CareerTrack uses browser Local Storage to persist application data.
+CareerTrack stores application records in your browser's Local Storage under `careertrack_applications_v1`. The selected theme is stored separately under `careertrack_theme`.
 
-Data is stored locally in the browser and is not automatically synchronized across devices or browsers.
+Application data is local to the browser and browser profile being used. It is **not automatically synchronized** between devices or browsers, and this project does not currently provide a cloud database or account-based sync.
 
-Users can export their application data as a JSON backup and import it when needed.
+Use **Export backup** to download a JSON copy of your records. Keep that file somewhere safe. Importing a backup replaces the records currently stored in the app after you confirm the action.
 
 ## Project Structure
 
@@ -93,6 +137,8 @@ src/
 │   └── useLocalStorage.js
 ├── App.jsx
 ├── App.css
+├── Polish.css
+├── Theme.css
 ├── index.css
 └── main.jsx
 
@@ -103,6 +149,10 @@ vite.config.js
 
 ## Author
 
-Varun Reddy
+**Varun Reddy**
 
 GitHub: https://github.com/hvarun4262-dev
+
+## Repository
+
+https://github.com/hvarun4262-dev/job-application-tracker
