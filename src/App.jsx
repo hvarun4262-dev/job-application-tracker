@@ -195,27 +195,23 @@ function App() {
           <div className="overview-page">
             <div className="page-heading">
               <div>
-                <p className="eyebrow">YOUR JOB SEARCH</p>
                 <h1>Overview</h1>
-                <p className="page-description">
-                  Track your applications and keep your job search organized.
-                </p>
               </div>
 
               <button className="primary-button" onClick={openAddForm}>
-                + Add Application
+                Add application
               </button>
             </div>
 
             <div className="stats-grid">
               <StatCard
-                title="Total Applications"
+                title="Total applications"
                 value={totalApplications}
                 description="All applications tracked"
               />
 
               <StatCard
-                title="In Progress"
+                title="In progress"
                 value={inProgressApplications}
                 description="Applied and assessment"
               />
@@ -239,8 +235,7 @@ function App() {
                   b.dateApplied.localeCompare(a.dateApplied)
                 )
                 .slice(0, 5)}
-              title="Recent Applications"
-              description="Your latest job application activity."
+              title="Recent applications"
               onViewAll={() => setActivePage("Applications")}
               onEdit={openEditForm}
               onDelete={handleDeleteApplication}
@@ -253,15 +248,11 @@ function App() {
           <div className="applications-page">
             <div className="page-heading">
               <div>
-                <p className="eyebrow">APPLICATION MANAGEMENT</p>
                 <h1>Applications</h1>
-                <p className="page-description">
-                  Manage, search, filter and update your job applications.
-                </p>
               </div>
 
               <button className="primary-button" onClick={openAddForm}>
-                + Add Application
+                Add application
               </button>
             </div>
 
@@ -284,8 +275,7 @@ function App() {
 
             <RecentApplications
               applications={sortedApplications}
-              title="All Applications"
-              description="Your complete job application list."
+              title="All applications"
               emptyMessage="No applications match your search."
               onEdit={openEditForm}
               onDelete={handleDeleteApplication}
@@ -298,16 +288,11 @@ function App() {
           <div className="kanban-page">
             <div className="page-heading">
               <div>
-                <p className="eyebrow">APPLICATION WORKFLOW</p>
                 <h1>Kanban Board</h1>
-                <p className="page-description">
-                  Move applications between stages as your job search
-                  progresses.
-                </p>
               </div>
 
               <button className="primary-button" onClick={openAddForm}>
-                + Add Application
+                Add application
               </button>
             </div>
 
@@ -328,11 +313,7 @@ function App() {
           <div className="analytics-page">
             <div className="page-heading">
               <div>
-                <p className="eyebrow">JOB SEARCH INSIGHTS</p>
                 <h1>Analytics</h1>
-                <p className="page-description">
-                  Understand your application activity and progress.
-                </p>
               </div>
             </div>
 
@@ -344,11 +325,7 @@ function App() {
         return (
           <div className="page-heading">
             <div>
-              <p className="eyebrow">CAREERTRACK</p>
               <h1>Page not found</h1>
-              <p className="page-description">
-                Select a page from the sidebar.
-              </p>
             </div>
           </div>
         );
