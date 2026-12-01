@@ -78,7 +78,9 @@ function AnalyticsDashboard({ applications }) {
       label: "Offer rate",
       value: getPercentage(stageCounts.Offer),
       suffix: "%",
-      description: `${stageCounts.Offer} offers received`,
+      description: `${stageCounts.Offer} ${
+        stageCounts.Offer === 1 ? "offer" : "offers"
+      } received`,
     },
   ];
 
@@ -145,14 +147,11 @@ function AnalyticsDashboard({ applications }) {
         <section className="analytics-panel trend-panel">
           <div className="analytics-panel-heading">
             <div>
-              <span className="section-index">
-                APPLICATION ACTIVITY
-              </span>
               <h2>Application trend</h2>
               <p>Applications submitted over the last six months.</p>
             </div>
 
-            <span className="analytics-unit">6 MONTHS</span>
+            <span className="analytics-unit">Last 6 months</span>
           </div>
 
           {monthlyTotal === 0 ? (
@@ -203,15 +202,14 @@ function AnalyticsDashboard({ applications }) {
           )}
 
           <div className="chart-footnote">
-            <span>MONTHLY SUBMISSIONS</span>
-            <span>{monthlyTotal} APPLICATIONS</span>
+            <span>Applications per month</span>
+            <span>{monthlyTotal} in total</span>
           </div>
         </section>
 
         <section className="analytics-panel distribution-panel">
           <div className="analytics-panel-heading">
             <div>
-              <span className="section-index">CURRENT STATUS</span>
               <h2>Status distribution</h2>
               <p>Where your applications stand today.</p>
             </div>

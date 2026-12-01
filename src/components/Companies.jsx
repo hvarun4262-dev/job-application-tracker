@@ -70,15 +70,11 @@ function Companies({ applications }) {
     <section className="companies-page">
       <div className="page-heading">
         <div>
-          <p className="eyebrow">YOUR JOB SEARCH</p>
           <h1>Companies</h1>
-          <p className="page-description">
-            A directory of the organizations you're pursuing.
-          </p>
         </div>
 
         <span className="company-total">
-          {companies.length} {companies.length === 1 ? "COMPANY" : "COMPANIES"}
+          {companies.length} {companies.length === 1 ? "company" : "companies"}
         </span>
       </div>
 
@@ -101,14 +97,16 @@ function Companies({ applications }) {
       <div className="company-directory-heading">
         <div>
           <h2>Company directory</h2>
-          <p>Open a company to see its application history.</p>
         </div>
 
-        <span>{filteredCompanies.length} RESULTS</span>
+        <span>
+          {filteredCompanies.length}{" "}
+          {filteredCompanies.length === 1 ? "result" : "results"}
+        </span>
       </div>
 
       <div className="company-search">
-        <label htmlFor="company-search">SEARCH COMPANIES</label>
+        <label htmlFor="company-search">Search companies</label>
         <input
           id="company-search"
           type="search"
@@ -133,7 +131,7 @@ function Companies({ applications }) {
         </div>
       ) : (
         <div className="company-list">
-          {filteredCompanies.map((company, index) => {
+          {filteredCompanies.map((company) => {
             const records = company.applications;
             const isExpanded = expandedCompany === company.name;
 
@@ -150,9 +148,6 @@ function Companies({ applications }) {
                     setExpandedCompany(isExpanded ? null : company.name)
                   }
                 >
-                  <span className="company-number">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
 
                   <span className="company-identity">
                     <strong>{company.name}</strong>
@@ -170,7 +165,7 @@ function Companies({ applications }) {
                   </span>
 
                   <span className="company-row-meta">
-                    <small>LAST APPLIED</small>
+                    <small>Last applied</small>
                     <strong>{formatDate(getLatestDate(records))}</strong>
                   </span>
 
@@ -182,8 +177,8 @@ function Companies({ applications }) {
                 {isExpanded && (
                   <div className="company-details">
                     <div className="company-detail-heading">
-                      <span>APPLICATION HISTORY</span>
-                      <span>{records.length} {records.length === 1 ? "RECORD" : "RECORDS"}</span>
+                      <span>Application history</span>
+                      <span>{records.length} {records.length === 1 ? "record" : "records"}</span>
                     </div>
 
                     <div className="company-application-list">

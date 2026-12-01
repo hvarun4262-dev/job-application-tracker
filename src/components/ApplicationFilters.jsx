@@ -22,7 +22,7 @@ function ApplicationFilters({
         {/* SEARCH */}
         <div className="filter-control search-control">
           <label htmlFor="application-search">
-            SEARCH APPLICATIONS
+            Search
           </label>
 
           <input
@@ -39,7 +39,7 @@ function ApplicationFilters({
         {/* STATUS FILTER */}
         <div className="filter-control">
           <label htmlFor="status-filter">
-            FILTER BY STATUS
+            Status
           </label>
 
           <select
@@ -61,7 +61,7 @@ function ApplicationFilters({
         {/* SORT */}
         <div className="filter-control">
           <label htmlFor="sort-applications">
-            SORT BY
+            Sort by
           </label>
 
           <select
@@ -85,25 +85,16 @@ function ApplicationFilters({
             onClick={onClear}
             type="button"
           >
-            Clear filters ×
+            Clear filters
           </button>
         )}
       </div>
 
       <div className="filter-results">
         <span>
-          SHOWING{" "}
-          <strong>{resultCount}</strong>
-          {" "}OF{" "}
-          <strong>{totalCount}</strong>
-          {" "}APPLICATIONS
+          Showing <strong>{resultCount}</strong> of{" "}
+          <strong>{totalCount}</strong> applications
         </span>
-
-        {hasActiveFilters && (
-          <span className="filter-active-label">
-            FILTERS ACTIVE
-          </span>
-        )}
       </div>
     </section>
   );

@@ -1,9 +1,9 @@
 const navigationItems = [
-  { number: "01", label: "Overview" },
-  { number: "02", label: "Applications" },
-  { number: "03", label: "Kanban Board" },
-  { number: "04", label: "Companies" },
-  { number: "05", label: "Analytics" },
+  "Overview",
+  "Applications",
+  "Kanban Board",
+  "Companies",
+  "Analytics",
 ];
 
 function Sidebar({ activePage, onNavigate, theme, onToggleTheme }) {
@@ -11,26 +11,18 @@ function Sidebar({ activePage, onNavigate, theme, onToggleTheme }) {
 
   return (
     <aside className="sidebar">
-      <div className="brand">
-        <span className="brand-mark"></span>
-        <span>careertrack</span>
-      </div>
-
-      <div className="workspace-label">PERSONAL WORKSPACE</div>
+      <div className="brand">CareerTrack</div>
 
       <nav className="sidebar-nav" aria-label="Main navigation">
-        {navigationItems.map((item) => (
+        {navigationItems.map((label) => (
           <button
-            key={item.number}
+            key={label}
             type="button"
-            className={`nav-item ${
-              activePage === item.label ? "active" : ""
-            }`}
-            onClick={() => onNavigate(item.label)}
-            aria-current={activePage === item.label ? "page" : undefined}
+            className={`nav-item ${activePage === label ? "active" : ""}`}
+            onClick={() => onNavigate(label)}
+            aria-current={activePage === label ? "page" : undefined}
           >
-            <span className="nav-number">{item.number}</span>
-            <span>{item.label}</span>
+            {label}
           </button>
         ))}
       </nav>
@@ -40,43 +32,9 @@ function Sidebar({ activePage, onNavigate, theme, onToggleTheme }) {
         className="theme-toggle"
         onClick={onToggleTheme}
         aria-pressed={isDarkMode}
-        aria-label={
-          isDarkMode ? "Switch to light mode" : "Switch to dark mode"
-        }
       >
-        <span className="theme-toggle-symbol" aria-hidden="true">
-          {isDarkMode ? "☀" : "☾"}
-        </span>
-        <span className="theme-toggle-label">
-          {isDarkMode ? "Light mode" : "Dark mode"}
-        </span>
-        <span className="theme-toggle-state">
-          {isDarkMode ? "ON" : "OFF"}
-        </span>
+        {isDarkMode ? "Light mode" : "Dark mode"}
       </button>
-
-      <div className="sidebar-bottom">
-        <div className="sidebar-note">
-          <span className="note-label">A SMALL REMINDER</span>
-          <p>
-            Every application is progress.
-            Keep showing up.
-          </p>
-        </div>
-
-        <div className="account-details">
-          <div className="account-avatar">VR</div>
-
-          <div className="account-text">
-            <p>My workspace</p>
-            <span>Personal account</span>
-          </div>
-
-          <span className="account-menu">···</span>
-        </div>
-
-        <div className="sidebar-version">CAREERTRACK / VERSION 01</div>
-      </div>
     </aside>
   );
 }

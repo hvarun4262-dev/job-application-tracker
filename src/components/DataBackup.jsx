@@ -209,19 +209,13 @@ function DataBackup({ applications, onImport }) {
 
       <div className="backup-heading">
         <div>
-          <span className="section-index">
-            DATA / BACKUP
-          </span>
 
-          <h2>Manage your data</h2>
-
-          <p>
-            Export a backup or restore applications from a previous backup.
-          </p>
+          <h2>Backup</h2>
         </div>
 
         <div className="backup-record-count">
-          {applications.length} RECORDS
+          {applications.length}{" "}
+          {applications.length === 1 ? "record" : "records"}
         </div>
       </div>
 
@@ -232,15 +226,15 @@ function DataBackup({ applications, onImport }) {
           className="secondary-button"
           onClick={handleExport}
         >
-          ↓ Export backup
+          Export backup
         </button>
 
         <button
           type="button"
-          className="primary-button"
+          className="secondary-button"
           onClick={() => fileInputRef.current?.click()}
         >
-          ↑ Import backup
+          Import backup
         </button>
 
         <input

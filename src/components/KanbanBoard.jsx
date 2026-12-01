@@ -74,12 +74,12 @@ function KanbanBoard({
   return (
     <section className="kanban-section">
       <div className="kanban-intro">
-        <p>DRAG APPLICATIONS TO UPDATE THEIR STATUS.</p>
-        <span>{applications.length} TOTAL RECORDS</span>
+        <p>Drag a card to another column to change its status.</p>
+        <span>{applications.length} total</span>
       </div>
 
       <div className="kanban-board">
-        {stages.map((stage, index) => {
+        {stages.map((stage) => {
           const stageApplications = applications.filter(
             (application) => application.status === stage
           );
@@ -102,9 +102,6 @@ function KanbanBoard({
             >
               <header className="kanban-column-header">
                 <div className="kanban-column-title">
-                  <span className="kanban-stage-index">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
 
                   <h2>{stage}</h2>
                 </div>
@@ -147,12 +144,12 @@ function KanbanBoard({
                       </h3>
 
                       <div className="kanban-card-date">
-                        APPLIED ON {formatDate(application.dateApplied)}
+                        Applied {formatDate(application.dateApplied)}
                       </div>
 
                       <div className="kanban-card-status">
                         <label htmlFor={`status-${application.id}`}>
-                          MOVE TO
+                          Move to
                         </label>
 
                         <select
@@ -197,11 +194,6 @@ function KanbanBoard({
             </section>
           );
         })}
-      </div>
-
-      <div className="kanban-footer">
-        <span>5 APPLICATION STAGES</span>
-        <span>STATUS UPDATES REFLECT ACROSS CAREERTRACK.</span>
       </div>
     </section>
   );

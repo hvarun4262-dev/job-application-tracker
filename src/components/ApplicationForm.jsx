@@ -65,13 +65,9 @@ function ApplicationForm({ application, onClose, onSave }) {
       >
         <header className="modal-header">
           <div>
-            <span className="section-index">
-              APPLICATION RECORD
-            </span>
 
             <h2 id="form-title">
               {application ? "Edit application" : "Add application"}
-              <span>.</span>
             </h2>
 
             <p>
@@ -93,7 +89,7 @@ function ApplicationForm({ application, onClose, onSave }) {
 
         <form onSubmit={handleSubmit} className="application-form">
           <div className="form-field">
-            <label htmlFor="company">COMPANY NAME</label>
+            <label htmlFor="company">Company</label>
 
             <input
               id="company"
@@ -108,7 +104,7 @@ function ApplicationForm({ application, onClose, onSave }) {
           </div>
 
           <div className="form-field">
-            <label htmlFor="role">JOB ROLE</label>
+            <label htmlFor="role">Role</label>
 
             <input
               id="role"
@@ -123,7 +119,7 @@ function ApplicationForm({ application, onClose, onSave }) {
 
           <div className="form-grid">
             <div className="form-field">
-              <label htmlFor="dateApplied">DATE APPLIED</label>
+              <label htmlFor="dateApplied">Date applied</label>
 
               <input
                 id="dateApplied"
@@ -136,7 +132,7 @@ function ApplicationForm({ application, onClose, onSave }) {
             </div>
 
             <div className="form-field">
-              <label htmlFor="status">APPLICATION STATUS</label>
+              <label htmlFor="status">Status</label>
 
               <select
                 id="status"
@@ -173,7 +169,6 @@ function ApplicationForm({ application, onClose, onSave }) {
               className="primary-button"
             >
               {application ? "Save changes" : "Add application"}
-              <span>→</span>
             </button>
           </div>
         </form>

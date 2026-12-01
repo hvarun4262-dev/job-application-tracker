@@ -19,18 +19,14 @@ function RecentApplications({
   onEdit,
   onDelete,
   title = "Recent applications",
-  description = "Latest updates from your job search.",
   emptyMessage = "No applications found. Add your first application.",
 }) {
   return (
     <section className="applications-section">
       <div className="section-heading">
         <div>
-          <span className="section-index">01 / ACTIVITY</span>
 
           <h2>{title}</h2>
-
-          <p>{description}</p>
         </div>
 
         {onViewAll && (
@@ -38,7 +34,7 @@ function RecentApplications({
             className="text-button"
             onClick={onViewAll}
           >
-            All applications <span>→</span>
+            View all
           </button>
         )}
       </div>
@@ -47,10 +43,10 @@ function RecentApplications({
         <table className="applications-table">
           <thead>
             <tr>
-              <th>COMPANY / ROLE</th>
-              <th>DATE APPLIED</th>
-              <th>STATUS</th>
-              <th>ACTIONS</th>
+              <th>Company</th>
+              <th>Date applied</th>
+              <th>Status</th>
+              <th>Actions</th>
             </tr>
           </thead>
 
@@ -116,8 +112,8 @@ function RecentApplications({
       </div>
 
       <div className="table-footer">
-        <span>SHOWING {applications.length} RECORDS</span>
-        <span>CAREERTRACK / APPLICATIONS</span>
+        Showing {applications.length}{" "}
+        {applications.length === 1 ? "application" : "applications"}
       </div>
     </section>
   );
