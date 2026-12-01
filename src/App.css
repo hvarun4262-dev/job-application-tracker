@@ -12,14 +12,14 @@
 
   /* Text */
   --text: #303B3D;
-  --muted: #687779;
-  --subtle: #899493;
+  --muted: #53636A;
+  --subtle: #5E6C6B;
   --border: #D9DED8;
 
   /* Primary colours */
   --accent: #7898A5;
   --accent-soft: #E8EFF0;
-  --accent-strong: #527784;
+  --accent-strong: #44677A;
 
   /* Status colours */
   --danger: #B27D77;

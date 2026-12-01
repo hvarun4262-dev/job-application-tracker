@@ -510,3 +510,55 @@ body,
     transition: none !important;
   }
 }
+
+
+/* =========================================
+   LIGHT THEME - CONTRAST FIXES (WCAG AA)
+   Only applies when dark mode is OFF.
+========================================= */
+
+:root:not([data-theme="dark"]) .workspace-label,
+:root:not([data-theme="dark"]) .account-text span,
+:root:not([data-theme="dark"]) .account-menu {
+  color: #F2F5F5;
+}
+
+:root:not([data-theme="dark"]) .nav-item {
+  color: #FFFFFF;
+}
+
+:root:not([data-theme="dark"]) .nav-item.active {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+:root:not([data-theme="dark"]) .theme-toggle {
+  background: rgba(255, 255, 255, 0.04);
+  color: #FFFFFF;
+}
+
+:root:not([data-theme="dark"]) .theme-toggle-state {
+  color: #F2F5F5;
+  font-size: 11px;
+}
+
+/* Status chips: darker text on the same tinted backgrounds */
+:root:not([data-theme="dark"]) .status-applied    { color: #46636D; }
+:root:not([data-theme="dark"]) .status-assessment { color: #6F5A2E; }
+:root:not([data-theme="dark"]) .status-interview  { color: #7C5240; }
+:root:not([data-theme="dark"]) .status-offer      { color: #456249; }
+:root:not([data-theme="dark"]) .status-rejected   { color: #7C4F4C; }
+
+/* Kanban column counts were coloured per column; use readable text */
+:root:not([data-theme="dark"]) .kanban-column-count {
+  color: var(--muted);
+}
+
+/* Kanban job title: keep body font, not the heading serif */
+.kanban-card-role {
+  font-family: var(--sans);
+}
+
+/* Decorative full stop after the modal title */
+:root:not([data-theme="dark"]) .modal-header h2 span {
+  color: var(--accent-strong);
+}
