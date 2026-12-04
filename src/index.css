@@ -4,74 +4,87 @@
    switched on with <html data-theme="dark">.
 ========================================= */
 
+/* IBM Plex Sans (falls back to system fonts if offline) */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+
 :root {
   color-scheme: light;
 
-  /* Surfaces */
-  --bg: #f5f6f7;
-  --surface: #ffffff;
-  --surface-2: #eef0f2;
-  --border: #dfe2e5;
-  --border-strong: #c9ced3;
+  /* Page and surfaces: the page shows a paper texture, every data surface is solid */
+  --bg: #f3ede2;
+  --bg-texture: url("./assets/paper-light.webp");
+  --surface: #fbf8f2;
+  --surface-2: #f0eadf;
+  --border: #ddd5c6;
+  --border-strong: #c4baa7;
 
-  /* Text */
-  --text: #1d2327;
-  --text-2: #4d565c;
-  --text-3: #5f686e;
+  --text: #1f1d1a;
+  --text-2: #5c564d;
+  --text-3: #6e675c;
 
-  /* One accent colour, used sparingly */
-  --accent: #2f5370;
-  --accent-hover: #26455e;
-  --accent-soft: #e7edf2;
-  --on-accent: #ffffff;
+  /* Terracotta accent. --accent is for fills, --accent-text for text on paper. */
+  --accent: #e07a5f;
+  --accent-hover: #e78d75;
+  --accent-text: #b4472c;
+  --accent-soft: #f6e3da;
+  --on-accent: #1f1d1a;
 
-  /* Feedback */
-  --danger: #9c3d38;
-  --danger-soft: #f6e9e8;
-  --success: #2f6b43;
-  --success-soft: #e6f1ea;
-  --overlay: rgba(20, 24, 27, 0.45);
+  --sidebar-bg: #4d473c;
+  --sidebar-text: #cfc9bd;
+  --sidebar-text-strong: #f3ede2;
+  --sidebar-hover: #2a2825;
+  --sidebar-border: #34312d;
 
-  /* Status dots */
-  --dot-applied: #75828d;
-  --dot-assessment: #a67f25;
-  --dot-interview: #2f5370;
-  --dot-offer: #3f7a50;
-  --dot-rejected: #a24d49;
+  --danger: #a33a2c;
+  --danger-soft: #f7e4df;
+  --success: #0b7a56;
+  --success-soft: #e0f1ea;
+  --overlay: rgba(28, 27, 25, 0.5);
+  --shadow-sm: 0 1px 0 rgba(31, 29, 26, 0.04);
+  --shadow-modal: 0 6px 20px rgba(31, 29, 26, 0.16);
 
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --radius: 6px;
+  --dot-applied: #8b8577;
+  --dot-assessment: #c08a1f;
+  --dot-interview: #e07a5f;
+  --dot-offer: #10b981;
+  --dot-rejected: #4a463f;
+
+  --font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --radius: 4px;
+  --radius-lg: 6px;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #131517;
-  --surface: #1a1d20;
-  --surface-2: #22262a;
-  --border: #2d3237;
-  --border-strong: #3c4349;
+  --bg: #181715;
+  --bg-texture: url("./assets/grain-dark.webp");
+  --surface: #211f1c;
+  --surface-2: #2a2824;
+  --border: #36332e;
+  --border-strong: #4a463f;
 
-  --text: #e6e8ea;
-  --text-2: #aab2b8;
-  --text-3: #929aa1;
+  --text: #f0eadf;
+  --text-2: #b8b2a6;
+  --text-3: #a09a8f;
 
-  --accent: #8fb3d1;
-  --accent-hover: #a9c7de;
-  --accent-soft: #243240;
-  --on-accent: #0f1418;
+  --accent-text: #e8937b;
+  --accent-soft: #3a2a24;
 
-  --danger: #e0908a;
-  --danger-soft: #3a2626;
-  --success: #86bf97;
-  --success-soft: #22332a;
-  --overlay: rgba(0, 0, 0, 0.6);
+  --sidebar-bg: #111010;
+  --sidebar-border: #2a2825;
 
-  --dot-applied: #8a98a4;
-  --dot-assessment: #c9a85c;
-  --dot-interview: #8fb3d1;
-  --dot-offer: #7fb48f;
-  --dot-rejected: #d08a85;
+  --danger: #ee9a8c;
+  --danger-soft: #3d2622;
+  --success: #34c795;
+  --success-soft: #1d3329;
+  --overlay: rgba(0, 0, 0, 0.62);
+  --shadow-sm: none;
+  --shadow-modal: 0 6px 20px rgba(0, 0, 0, 0.5);
+
+  --dot-assessment: #d4a23c;
+  --dot-rejected: #cfc9bd;
 }
 
 *,
@@ -92,7 +105,9 @@ html {
 body {
   min-width: 320px;
   min-height: 100vh;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: var(--bg-texture);
+  background-size: 384px 384px;
   color: var(--text);
   font-family: var(--font);
   font-size: 14px;
@@ -114,7 +129,7 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-text);
   outline-offset: 2px;
 }
 
@@ -127,6 +142,8 @@ button {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
