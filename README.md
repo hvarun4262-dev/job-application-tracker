@@ -41,6 +41,14 @@ Supported statuses: **Applied**, **Assessment**, **Interview**, **Offer**, and *
 - Switch between light mode and dark mode from the sidebar.
 - Your theme choice is saved in browser Local Storage and restored on your next visit.
 
+### Design
+- Minimal, editorial look: charcoal sidebar, warm cream page, and a terracotta (`#E07A5F`) accent.
+- Typography is IBM Plex Sans (loaded from Google Fonts, with system fonts as a fallback).
+- Small 4–6px corner radii, thin borders, and subtle shadows. No gradients.
+- A subtle paper texture sits behind the page in light mode, and a charcoal grain in dark mode. Both are tiny local images (`src/assets/paper-light.webp` and `src/assets/grain-dark.webp`). Tables, forms, modals, and Kanban cards use solid surfaces so data stays easy to read.
+- Responsive layout: the sidebar becomes a top bar on tablets and phones, tables scroll horizontally, and the Kanban board scrolls sideways.
+- Respects the `prefers-reduced-motion` setting and has visible keyboard focus outlines.
+
 ### Data backup
 - Export your application records to a JSON backup file.
 - Import a previously exported CareerTrack JSON backup.
@@ -50,7 +58,7 @@ Supported statuses: **Applied**, **Assessment**, **Interview**, **Offer**, and *
 
 - **React** — UI components and application state
 - **JavaScript** — application logic
-- **CSS** — layout, responsive styling, and light/dark themes
+- **CSS** — layout, responsive styling, and light/dark themes (design tokens live in `src/index.css`, component styles in `src/App.css`)
 - **Vite** — development server and production build
 - **Browser Local Storage** — persistence for application records and theme preference
 
@@ -121,6 +129,9 @@ Use **Export backup** to download a JSON copy of your records. Keep that file so
 
 ```text
 src/
+├── assets/
+│   ├── paper-light.webp     light-mode background texture
+│   └── grain-dark.webp      dark-mode background texture
 ├── components/
 │   ├── Sidebar.jsx
 │   ├── StatCard.jsx
@@ -136,10 +147,8 @@ src/
 ├── hooks/
 │   └── useLocalStorage.js
 ├── App.jsx
-├── App.css
-├── Polish.css
-├── Theme.css
-├── index.css
+├── App.css                  component styles
+├── index.css                colours, fonts, and light/dark tokens
 └── main.jsx
 
 index.html
